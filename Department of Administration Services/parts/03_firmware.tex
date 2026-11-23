@@ -7,11 +7,11 @@
 \label{ch:firmware}
 
 \section{Nguyên tắc thiết kế}
-Firmware của \proj{} được viết theo phong cách \textbf{bare-metal}: mọi ngoại vi (Timer, ADC, SPI, USART, ngắt ngoài) đều được cấu hình bằng cách ghi trực tiếp vào thanh ghi, các trình phục vụ ngắt (ISR) được viết tay. Framework Arduino chỉ được dùng cho hai việc: hàm \texttt{millis()} (dựa trên Timer0) và cặp điểm vào \texttt{setup()}/\texttt{loop()} dưới môi trường PlatformIO. Cách tiếp cận này xuất phát từ ba lý do:
+Firmware của \proj{} được viết theo phong cách \textbf{bare-metal}: mọi ngoại vi (Timer, ADC, SPI, USART, external interrupt) đều được cấu hình bằng cách ghi trực tiếp vào thanh ghi, các ISR được viết tay. Framework Arduino chỉ được dùng cho hai việc: hàm \texttt{millis()} (dựa trên Timer0) và cặp điểm vào \texttt{setup()}/\texttt{loop()} dưới môi trường PlatformIO. Cách tiếp cận này xuất phát từ ba lý do:
 \begin{enumerate}
   \item \textbf{Bộ nhớ hạn chế:} ATmega88PA chỉ có 8\,KB Flash; riêng thư viện đồ họa Adafruit cho ST7735 đã vượt quá dung lượng này. Nhóm tự viết driver \texttt{st7735\_mini} chỉ hiển thị chữ để vừa bộ nhớ.
   \item \textbf{Xung đột chân phần cứng:} các chân PWM phần cứng của Timer2 trùng với MOSI (PB3/OC2A) và ENC\_B (PD3/OC2B), nên PWM phải được tạo bằng phần mềm (mục~\ref{sec:swpwm}).
-  \item \textbf{Mục tiêu học tập:} làm chủ cơ chế ngắt, timer và thanh ghi -- nội dung cốt lõi của học phần.
+  \item \textbf{Mục tiêu học tập:} làm chủ cơ chế interrupt, timer và thanh ghi -- nội dung cốt lõi của học phần.
 \end{enumerate}
 Mọi thông số có thể tinh chỉnh (chân, tần số, hệ số PID, giao diện\ldots) được tập trung trong \textbf{một tệp duy nhất} \texttt{config.h}, giúp \proj{} thích ứng với động cơ và encoder khác mà không phải sửa mã nguồn thư viện.
 
@@ -38,16 +38,16 @@ Firmware được tổ chức thành các lớp chồng lên nhau (Hình~\ref{fi
      \node[anchor=east,font=\small\bfseries,text width=2.6cm,align=right] at ([xshift=-2mm]\l.west) {\t};
   % module
   \node[mod] at (0,5.2) {main.cpp: setup() $\to$ app\_init(), loop() $\to$ app\_update()};
-  \node[mod,text width=10.5cm] at (0,3.9) {app.cpp -- máy trạng thái STOP/RUN/SELECT, chọn chế độ, LED, ánh xạ tốc độ đặt, hiển thị};
+  \node[mod,text width=10.5cm] at (0,3.9) {app.cpp -- trạng thái STOP/RUN/SELECT, chọn chế độ, LED, ánh xạ setpoint, hiển thị};
   \node[mod,text width=10.5cm] at (0,2.6) {motion.c -- PID dấu phẩy tĩnh Q8 + feed-forward + ramp + anti-windup};
-  \node[mod] at (-4.6,1.15) {motor.c\\PWM mềm};
+  \node[mod] at (-4.6,1.15) {motor.c\\Software PWM};
   \node[mod] at (-2.6,1.15) {encoder\_mini\\giải mã $\times$4};
   \node[mod] at (-0.65,1.15) {st7735\_mini\\TFT SPI};
   \node[mod] at (1.2,1.15) {uart.c\\ring buffer};
   \node[mod] at (2.85,1.15) {button.c\\chống dội};
   \node[mod] at (4.5,1.15) {adc.c\\10-bit};
   \node[mod,text width=10.5cm] at (0,-0.3) {<avr/io.h>, <avr/interrupt.h>, ISR, Timer0 (millis), Timer1, Timer2, SPI, USART0, ADC, GPIO};
-  \node[font=\small] at (0,-1.6) {ATmega88PA \quad DRV8220 \quad Encoder \quad TFT \quad Nút/LED \quad Chiết áp};
+  \node[font=\small] at (0,-1.6) {ATmega88PA \quad DRV8220 \quad Encoder \quad TFT \quad Nút/LED \quad Potentiometer};
   % config.h
   \node[draw=hustred,very thick,fill=hustred!8,minimum width=7.6cm,minimum height=0.9cm,align=center,font=\small,rotate=90] at (6.65,1.8) {\texttt{config.h} -- toàn bộ thông số cấu hình};
 \end{tikzpicture}}
@@ -64,28 +64,28 @@ Firmware được tổ chức thành các lớp chồng lên nhau (Hình~\ref{fi
 \textbf{Tệp} & \textbf{Chức năng}\\
 \midrule
 \texttt{main.cpp} & Điểm vào, chỉ gọi \texttt{app\_init()} và \texttt{app\_update()}\\
-\texttt{app.cpp/.h} & Lớp ứng dụng: máy trạng thái, chọn chế độ, LED, cập nhật màn hình (hiện thực đặc tả logic nút nhấn)\\
+\texttt{app.cpp/.h} & Lớp ứng dụng: trạng thái, chọn chế độ, LED, cập nhật màn hình (hiện thực đặc tả logic nút nhấn)\\
 \texttt{config.h} & Tệp cấu hình duy nhất: chân, TFT, ADC, encoder, động cơ, hệ số PID, thời gian nút nhấn, bố cục giao diện\\
-\texttt{motion.c/.h} & Bộ điều khiển vận tốc PID dấu phẩy tĩnh Q8, có bù thuận, giới hạn gia tốc, chống bão hòa tích phân, lọc khâu D\\
-\texttt{motor.c/.h} & Driver DRV8220, PWM mềm bằng ngắt Timer2 (không đụng tới Timer0/\texttt{millis()})\\
-\texttt{encoder\_mini.cpp/.h} & Giải mã encoder cầu phương $\times4$, bộ lọc số kiểu STM32 (Timer1), tính vận tốc và RPM\\
+\texttt{motion.c/.h} & Bộ điều khiển vận tốc PID dấu phẩy tĩnh Q8, có feed-forward, setpoint ramp, anti-windup, lọc khâu D\\
+\texttt{motor.c/.h} & Driver DRV8220, software PWM bằng Timer2 interrupt (không đụng tới Timer0/\texttt{millis()})\\
+\texttt{encoder\_mini.cpp/.h} & Giải mã quadrature encoder $\times4$, bộ lọc số kiểu STM32 (Timer1), tính vận tốc và RPM\\
 \texttt{button.c/.h} & Nút nhấn có chống dội, phát hiện nhấn ngắn / nhấn giữ\\
-\texttt{uart.c/.h} & Nhận UART bằng ngắt, bộ đệm vòng 32 byte, bộ phân tích số nguyên ASCII\\
+\texttt{uart.c/.h} & Nhận UART bằng interrupt, bộ đệm vòng 32 byte, bộ phân tích số nguyên ASCII\\
 \texttt{adc.c/.h} & Driver ADC 10-bit tối giản\\
 \texttt{st7735\_mini.c/.h} & Driver TFT ST7735 rút gọn, chỉ hiển thị chữ, font lưu trong Flash (PROGMEM)\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Tài nguyên phần cứng và ngắt}
+\section{Tài nguyên phần cứng và interrupt}
 
 \begin{table}[H]
 \centering\small
-\caption{Phân bổ timer và ngắt}
+\caption{Phân bổ timer và interrupt}
 \label{tab:interrupts}
 \begin{tabularx}{\linewidth}{@{}lll>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Ngoại vi} & \textbf{Vector ngắt} & \textbf{Tần suất} & \textbf{Nhiệm vụ}\\
+\textbf{Ngoại vi} & \textbf{Interrupt vector} & \textbf{Tần suất} & \textbf{Nhiệm vụ}\\
 \midrule
 Timer0 & \texttt{TIMER0\_OVF} & \SI{976}{\hertz} & \texttt{millis()} của Arduino -- cơ sở thời gian toàn hệ thống\\
 Timer1 (CTC) & \texttt{TIMER1\_COMPA} & \SI{80}{\kilo\hertz} & Lấy mẫu và lọc số kênh A/B encoder, đếm xung\\
@@ -93,7 +93,7 @@ Timer2 (Fast PWM) & \texttt{TIMER2\_OVF} & \SI{1953}{\hertz} & Bắt đầu chu 
  & \texttt{TIMER2\_COMPA/B} & \SI{1953}{\hertz} & Kết thúc độ rộng xung trên IN1 (PD5) / IN2 (PD6)\\
 USART0 & \texttt{USART\_RX} & theo dữ liệu & Đưa byte nhận được vào bộ đệm vòng\\
 SPI & -- (polling) & -- & Gửi dữ liệu tới TFT tại \SI{8}{\mega\hertz}\\
-ADC & -- (polling) & -- & Đọc chiết áp, xung nhịp ADC \SI{125}{\kilo\hertz}\\
+ADC & -- (polling) & -- & Đọc potentiometer, xung nhịp ADC \SI{125}{\kilo\hertz}\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -102,7 +102,7 @@ Với cấu hình mặc định, ISR của Timer1 chạy mỗi $16\,000\,000/80\
 
 \section{Logic hoạt động}
 
-\subsection{Máy trạng thái}
+\subsection{Trạng thái}
 Hệ thống có ba trạng thái người dùng nhìn thấy: \textbf{STOP}, \textbf{RUN} và \textbf{SELECT} (chọn chế độ), cùng hai chế độ đặt tốc độ: \textbf{POTENTIOMETER} và \textbf{UART}. Biến toàn cục \texttt{running} bằng 1 khi hệ thống đang chạy và bằng 0 trong các trường hợp còn lại.
 
 \begin{figure}[H]
@@ -122,7 +122,7 @@ Hệ thống có ba trạng thái người dùng nhìn thấy: \textbf{STOP}, \t
   \draw[ar] (sel) edge[loop below,looseness=5] node[lb,below]{RUN nhấn ngắn: đổi POT $\leftrightarrow$ UART} (sel);
   \draw[ar] (run) edge[loop right,looseness=5] node[lb,right]{RUN: bỏ qua} (run);
 \end{tikzpicture}
-\caption{Máy trạng thái của \proj}
+\caption{Trạng thái của \proj}
 \label{fig:fsm}
 \end{figure}
 
@@ -146,8 +146,46 @@ RUN & RUN & bất kỳ & RUN & Bỏ qua\\
 
 Nút STOP luôn có \textbf{quyền ưu tiên cao nhất}: trong hàm \texttt{handleButtons()}, sự kiện của nút STOP được xử lý trước và kết thúc hàm ngay lập tức, đảm bảo động cơ luôn có thể được dừng an toàn bất kể hệ thống đang ở trạng thái nào.
 
+\subsection{Phát hiện nhấn ngắn và nhấn giữ}
+Hai sự kiện \texttt{BTN\_EVT\_SHORT} và \texttt{BTN\_EVT\_LONG} được tạo bởi module \texttt{button.c} theo cơ chế polling, dựa trên \texttt{millis()} và không dùng interrupt:
+\begin{itemize}
+  \item \textbf{Chống dội:} mỗi lần mức đọc được khác lần trước, bộ định thời được khởi động lại; mức mới chỉ được chấp nhận khi ổn định liên tục \texttt{BTN\_DEBOUNCE\_MS = 20}\,ms.
+  \item \textbf{Nhấn giữ:} nếu nút vẫn được giữ sau \texttt{BTN\_LONG\_MS = 2000}\,ms, sự kiện \texttt{LONG} được phát \emph{ngay khi đủ thời gian} (người dùng không cần nhả tay) và cờ \texttt{long\_sent} được đặt.
+  \item \textbf{Nhấn ngắn:} sự kiện \texttt{SHORT} chỉ được phát \emph{khi nhả nút} và chỉ khi \texttt{LONG} chưa được phát, nhờ vậy một lần giữ \SI{2}{\second} không bị hiểu thêm thành một lần nhấn ngắn.
+\end{itemize}
+Các nút nối lên \SI{5}{\volt} và có điện trở kéo xuống \SI{10}{\kilo\ohm} trên bo (\texttt{BTN\_ACTIVE\_HIGH = 1}), nên firmware không bật điện trở kéo lên nội của PORTC.
+Hàm \texttt{handleButtons()} (Đoạn mã~\ref{lst:buttons}) chỉ việc tiêu thụ các sự kiện này để chuyển trạng thái theo Bảng~\ref{tab:buttonlogic}.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=C++,caption={Xử lý nút nhấn và chuyển trạng thái (trích \texttt{app.cpp})},label={lst:buttons}]
+static void handleButtons(void)
+{
+    btn_event_t rb = btn_update(&s_btnRun);
+    btn_event_t sb = btn_update(&s_btnStop);
+
+    if (sb != BTN_EVT_NONE) {                  /* STOP always wins          */
+        goStop();
+        return;
+    }
+    switch (s_state) {
+    case ST_STOP:
+        if (rb == BTN_EVT_SHORT)      goRun();
+        else if (rb == BTN_EVT_LONG) { s_sel = s_mode; s_state = ST_SELECT; }
+        break;
+    case ST_SELECT:
+        if (rb == BTN_EVT_SHORT)      s_sel ^= 1;                    /* swap modes */
+        else if (rb == BTN_EVT_LONG) { s_mode = s_sel; s_state = ST_STOP; }
+        break;
+    case ST_RUN:                               /* RUN button does nothing   */
+    default:
+        break;
+    }
+}
+\end{lstlisting}
+\end{minipage}\par
+
 \subsection{Vòng lặp chính (super-loop)}
-\proj{} không dùng hệ điều hành thời gian thực mà dùng kiến trúc \emph{super-loop} kết hợp ngắt: các tác vụ có yêu cầu thời gian khắt khe (đếm encoder, PWM, nhận UART) chạy trong ISR; các tác vụ còn lại chạy tuần tự trong \texttt{app\_update()} và tự định thời bằng \texttt{millis()} (không dùng \texttt{delay()} chặn).
+\proj{} không dùng hệ điều hành thời gian thực mà dùng kiến trúc \emph{super-loop} kết hợp interrupt: các tác vụ có yêu cầu thời gian khắt khe (đếm encoder, PWM, nhận UART) chạy trong ISR; các tác vụ còn lại chạy tuần tự trong \texttt{app\_update()} và tự định thời bằng \texttt{millis()} (không dùng \texttt{delay()} chặn).
 
 \begin{figure}[H]
 \centering
@@ -159,18 +197,18 @@ Nút STOP luôn có \textbf{quyền ưu tiên cao nhất}: trong hàm \texttt{ha
   ar/.style={-{Stealth[length=2.5mm]},thick}]
   \node[term] (s) {Bắt đầu};
   \node[proc,below=of s] (init) {\texttt{app\_init()}: GPIO, TFT, ADC, UART,\\encoder, motor, PID $\to$ trạng thái STOP};
-  \node[proc,below=7mm of init] (btn) {\texttt{handleButtons()}: cập nhật máy trạng thái};
+  \node[proc,below=7mm of init] (btn) {\texttt{handleButtons()}: cập nhật trạng thái};
   \node[proc,below=of btn] (vel) {\texttt{updateVelocity()}: mỗi \SI{50}{\milli\second} tính RPM từ encoder};
-  \node[proc,below=of vel] (tgt) {\texttt{updateTarget()}: đọc chiết áp hoặc UART\\$\to$ tốc độ đặt (chỉ khi RUN)};
+  \node[proc,below=of vel] (tgt) {\texttt{updateTarget()}: đọc potentiometer hoặc UART\\$\to$ setpoint (chỉ khi RUN)};
   \node[dec,below=of tgt] (dt) {Đủ \SI{50}{\milli\second}\\và đang RUN?};
   \node[proc,below=6mm of dt] (pid) {\texttt{motion\_update()}: ramp $\to$ PID + FF\\$\to$ \texttt{motor\_set(duty)}};
   \node[proc,below=of pid] (disp) {\texttt{drawMode/State()}; mỗi \SI{100}{\milli\second} \texttt{drawVelocity()}};
   \draw[ar] (s) -- (init); \draw[ar] (init) -- (btn); \draw[ar] (btn) -- (vel); \draw[ar] (vel) -- (tgt);
   \draw[ar] (tgt) -- (dt); \draw[ar] (dt) -- node[right,font=\scriptsize]{Đúng} (pid); \draw[ar] (pid) -- (disp);
-  \draw[ar] (dt.east) -- ++(2.4,0) node[above,font=\scriptsize,pos=0.4]{Sai} |- (disp.east);
+  \draw[ar] (dt.east) -- ++(3.0,0) node[above,font=\scriptsize,pos=0.4]{Sai} |- (disp.east);
   \draw[ar] (disp.west) -- ++(-1.2,0) |- (btn.west);
   % ISR song song
-  \node[draw=hustred,dashed,thick,fill=hustred!5,align=left,font=\scriptsize,right=16mm of vel,text width=40mm] (isr) {\textbf{Chạy song song bằng ngắt}\\[2pt]
+  \node[draw=hustred,dashed,thick,fill=hustred!5,align=left,font=\scriptsize,right=16mm of vel,text width=40mm] (isr) {\textbf{Chạy song song bằng interrupt}\\[2pt]
    \texttt{TIMER1\_COMPA}: lọc + đếm encoder\\ \texttt{TIMER2\_OVF/COMPA/COMPB}: PWM\\ \texttt{USART\_RX}: bộ đệm vòng\\ \texttt{TIMER0\_OVF}: \texttt{millis()}};
 \end{tikzpicture}
 \caption{Lưu đồ vòng lặp chính}
@@ -191,16 +229,16 @@ Hình~\ref{fig:fwblock} thể hiện luồng dữ liệu của vòng điều khi
   sum/.style={circle,draw=blk,thick,minimum size=6mm,inner sep=0},
   ar/.style={-{Stealth[length=2.5mm]},thick},
   lb/.style={font=\scriptsize,above}]
-  \node[hw] (pot) {Chiết áp\\ADC0};
+  \node[hw] (pot) {Potentiometer\\ADC0};
   \node[hw,below=of pot] (ua) {UART\\``-255..255\textbackslash n''};
   \node[b,right=of pot,yshift=-9mm] (map) {Ánh xạ\\$[-255,255]$\\$\to\pm2700$ rpm};
-  \node[b,right=of map] (ramp) {Giới hạn\\gia tốc\\6000 rpm/s};
+  \node[b,right=of map] (ramp) {Setpoint\\ramp\\6000 rpm/s};
   \node[sum,right=of ramp] (s1) {};
   \node[b,right=of s1] (pid) {PID Q8\\$K_p, K_i, K_d$};
-  \node[b,above=of pid] (ff) {Bù thuận\\$K_{ff}\cdot r$};
+  \node[b,above=of pid] (ff) {Feed-forward\\$K_{ff}\cdot r$};
   \node[sum,right=of pid] (s2) {};
   \node[b,right=of s2] (sat) {Bão hòa\\$\pm255$ +\\anti-windup};
-  \node[b,right=of sat] (pwm) {PWM mềm\\Timer2\\1,95\,kHz};
+  \node[b,right=of sat] (pwm) {Software PWM\\Timer2\\1,95\,kHz};
   \node[hw,right=of pwm] (drv) {DRV8220\\+ động cơ};
   \node[b,below=14mm of sat] (enc) {Giải mã $\times4$\\lọc số\\Timer1 80\,kHz};
   \node[b,left=of enc] (rpm) {Tính RPM\\cửa sổ 50\,ms};
@@ -210,8 +248,8 @@ Hình~\ref{fig:fwblock} thể hiện luồng dữ liệu của vòng điều khi
   \draw[ar] (map) -- (ramp); \draw[ar] (ramp) -- node[lb]{$r$} (s1);
   \draw[ar] (s1) -- node[lb]{$e$} (pid); \draw[ar] (pid) -- (s2); \draw[ar] (s2) -- (sat);
   \draw[ar] (ramp.north) |- (ff.west); \draw[ar] (ff.east) -| (s2.north);
-  \draw[ar] (sat) -- node[lb]{duty} (pwm); \draw[ar] (pwm) -- node[lb]{IN1/IN2} (drv);
-  \draw[ar] (drv) |- (encph.north) ; \draw[ar] (encph) -- (enc); \draw[ar] (enc) -- node[lb]{đếm} (rpm);
+  \draw[ar] (sat) -- node[lb]{duty} (pwm); \draw[ar] (pwm) -- node[lb]{INx} (drv);
+  \draw[ar] (drv) |- (encph.east) ; \draw[ar] (encph) -- (enc); \draw[ar] (enc) -- node[lb]{đếm} (rpm);
   \draw[ar] (rpm.west) -| node[pos=0.9,left,font=\scriptsize]{$-$} node[pos=0.5,below,font=\scriptsize]{$y$ (rpm)} (s1.south);
   \draw[ar] (rpm.south) -- ++(0,-6mm) node[below,font=\scriptsize]{TFT: Velocity / Target};
   \node[font=\scriptsize] at ([xshift=-2mm,yshift=2mm]s1.north west) {$+$};
@@ -222,45 +260,291 @@ Hình~\ref{fig:fwblock} thể hiện luồng dữ liệu của vòng điều khi
 
 \section{Các thuật toán chính}
 
-\subsection{PWM mềm trên Timer2}
+\subsection{Software PWM trên Timer2}
 \label{sec:swpwm}
-Hai chân điều khiển IN1/IN2 của DRV8220 nối với PD5 và PD6. Trên ATmega88PA, đây là các chân OC0B/OC0A của \emph{Timer0} -- vốn đã được Arduino dùng cho \texttt{millis()}. Còn các chân ra so sánh của Timer2 (OC2A = PB3, OC2B = PD3) lại trùng với MOSI và ENC\_B. Do đó, firmware dùng Timer2 ở chế độ Fast PWM nhưng \emph{ngắt kết nối} khối so sánh khỏi chân (COM2x = 0) và tạo xung bằng ngắt:
+Hai chân điều khiển IN1/IN2 của DRV8220 nối với PD5 và PD6. Trên ATmega88PA, đây là các chân OC0B/OC0A của \emph{Timer0} -- vốn đã được Arduino dùng cho \texttt{millis()}. Còn các chân ra so sánh của Timer2 (OC2A = PB3, OC2B = PD3) lại trùng với MOSI và ENC\_B. Do đó, firmware dùng Timer2 ở chế độ Fast PWM nhưng \emph{ngắt kết nối} khối so sánh khỏi chân (COM2x = 0) và tạo xung bằng interrupt:
 \begin{itemize}
   \item \texttt{TIMER2\_OVF}: đầu mỗi chu kỳ, đặt mức cao cho các chân đang băm xung (mặt nạ \texttt{s\_mask});
   \item \texttt{TIMER2\_COMPA} / \texttt{TIMER2\_COMPB}: khi bộ đếm bằng \texttt{OCR2A}/\texttt{OCR2B}, kéo IN1/IN2 xuống thấp.
 \end{itemize}
+Hình~\ref{fig:swpwm_timing} minh họa một chu kỳ PWM: bộ đếm \texttt{TCNT2} đếm từ 0 tới 255 rồi tràn; tại điểm tràn chân được kéo lên mức cao, tại điểm so khớp \texttt{OCR2x} chân được kéo xuống, nên độ rộng mức cao bằng $\texttt{OCR2x}/256$ chu kỳ.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,thick]
+  % counter sawtooth
+  \node[left,font=\small] at (0,1.2) {\texttt{TCNT2}};
+  \draw[->,gray,thin] (0,0) -- (12.6,0);
+  \draw[blk] (0,0) -- (4,2.4) -- (4,0) -- (8,2.4) -- (8,0) -- (12,2.4) -- (12,0);
+  \foreach \x in {0,4,8}{\draw[hustred,dashed,thin] (\x,0) -- (\x+1.6,0.96);}
+  \draw[hustred,dashed,thin] (0,0.96) -- (12.3,0.96) node[right,font=\scriptsize]{\texttt{OCR2A}};
+  % output pin
+  \node[left,font=\small] at (0,-1.3) {IN1 (PD5)};
+  \draw[blk] (0,-1.8) -- (0,-0.8) \foreach \x in {0,4,8}{ -- (\x,-0.8) -- (\x+1.6,-0.8) -- (\x+1.6,-1.8) -- (\x+4,-1.8) -- (\x+4,-0.8)};
+  % events
+  \foreach \x in {4,8}{\draw[gray!60,thin] (\x,2.6) -- (\x,-2.0);}
+  \foreach \x in {1.6,5.6,9.6}{\draw[gray!60,thin,dotted] (\x,0.96) -- (\x,-2.0);}
+  \node[font=\scriptsize,align=center] at (4,3.0) {\texttt{TIMER2\_OVF}\\$\uparrow$ đặt mức cao};
+  \node[font=\scriptsize,align=center] at (9.6,-2.5) {\texttt{TIMER2\_COMPA}: kéo xuống thấp};
+  \draw[<->,thin] (4,-2.2) -- node[below,font=\scriptsize]{$T=\SI{512}{\micro\second}$} (8,-2.2);
+\end{tikzpicture}
+\caption{Giản đồ thời gian của software PWM trên Timer2}
+\label{fig:swpwm_timing}
+\end{figure}
+
+Toàn bộ phần tạo xung chỉ gồm ba ISR một dòng (Đoạn mã~\ref{lst:swpwm}); hàm \texttt{in1\_pwm()} (tương tự \texttt{in2\_pwm()}) bật/tắt compare interrupt tương ứng và cập nhật mặt nạ \texttt{s\_mask} trong một khối nguyên tử (\texttt{ATOMIC\_BLOCK}) để ISR không đọc phải trạng thái dở dang.
+Ba chi tiết nhỏ trong đoạn mã quyết định độ ổn định của xung:
+\begin{itemize}
+  \item \textbf{Xóa cờ \texttt{OCF2x} trước khi bật interrupt:} cờ so khớp có thể đã được đặt từ chu kỳ trước; nếu không xóa, ISR sẽ chạy ngay lập tức và tạo một xung ngắn sai.
+  \item \textbf{Mặt nạ \texttt{s\_mask} khai báo \texttt{volatile}:} biến được ghi trong vòng lặp chính và đọc trong \texttt{TIMER2\_OVF}, nên trình biên dịch không được giữ bản sao trong thanh ghi.
+  \item \textbf{Chi phí CPU thấp:} mỗi ISR chỉ là một lệnh đọc--sửa--ghi PORTD cộng phần lưu/khôi phục ngữ cảnh (khoảng 20--25 chu kỳ máy), tức khoảng 3 ISR trong mỗi \SI{512}{\micro\second} -- dưới 1\,\% thời gian CPU.
+\end{itemize}
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Software PWM bằng Timer2 interrupt (trích \texttt{motor.c})},label={lst:swpwm}]
+ISR(TIMER2_OVF_vect)   { PORTD |=  s_mask; }    /* start of period: raise active pins */
+ISR(TIMER2_COMPA_vect) { PORTD &= ~IN1_MASK; }  /* IN1 duty finished */
+ISR(TIMER2_COMPB_vect) { PORTD &= ~IN2_MASK; }  /* IN2 duty finished */
+
+static void in1_pwm(uint8_t d)
+{
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+        if (d == 0 || d == 255) {               /* constant level, no PWM */
+            TIMSK2 &= ~_BV(OCIE2A);
+            s_mask &= ~IN1_MASK;
+            if (d) PORTD |=  IN1_MASK;
+            else   PORTD &= ~IN1_MASK;
+        } else {
+            OCR2A = d;
+            if (!(s_mask & IN1_MASK)) {
+                TIFR2   = _BV(OCF2A);           /* drop stale match flag */
+                s_mask |= IN1_MASK;
+                TIMSK2 |= _BV(OCIE2A);
+            }
+        }
+    }
+}
+\end{lstlisting}
+\end{minipage}\par
 Tần số PWM:
 \begin{equation}
   f_{PWM}=\frac{f_{CPU}}{N\cdot256}=\frac{16\,000\,000}{32\times256}\approx\SI{1953}{\hertz}.
 \end{equation}
-Khi độ rộng xung bằng 0 hoặc 255, ngắt so sánh được tắt và chân được giữ ở mức cố định để tránh xung nhiễu. Do độ trễ đáp ứng ngắt (vài \si{\micro\second}), độ rộng xung nhỏ nhất thực tế khoảng 2\,\%.
+Khi độ rộng xung bằng 0 hoặc 255, compare interrupt được tắt và chân được giữ ở mức cố định để tránh xung nhiễu. Do độ trễ đáp ứng interrupt (vài \si{\micro\second}), độ rộng xung nhỏ nhất thực tế khoảng 2\,\%.
 
-Ở chế độ IN1/IN2, firmware dùng kiểu \textbf{suy giảm chậm} (slow decay): một chân giữ mức cao, chân còn lại băm xung với độ rộng đảo $255-|d|$. Trong thời gian ``tắt'', cả hai đầu vào ở mức cao làm cầu H ở trạng thái hãm (brake), dòng động cơ tuần hoàn qua hai MOSFET phía thấp, giúp quan hệ giữa độ rộng xung và tốc độ tuyến tính hơn so với kiểu ``thả trôi'' (coast).
+Ở chế độ IN1/IN2, firmware dùng kiểu \textbf{slow decay}: một chân giữ mức cao, chân còn lại băm xung với độ rộng đảo $255-|d|$. Trong thời gian ``tắt'', cả hai đầu vào ở mức cao làm cầu H ở trạng thái brake, dòng động cơ tuần hoàn qua hai low side MOSFET, giúp quan hệ giữa độ rộng xung và tốc độ tuyến tính hơn so với kiểu coast.
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Chọn chiều quay và slow decay trong \texttt{motor\_set()} (trích \texttt{motor.c})},label={lst:slowdecay}]
+uint8_t mag = (duty < 0) ? (uint8_t)(-duty) : (uint8_t)duty;
+/* one input held high, the other PWM'd with inverted duty
+   -> off-time is brake (1,1), not coast */
+if (duty >= 0) { in1_pwm(255); in2_pwm(255 - mag); }
+else           { in2_pwm(255); in1_pwm(255 - mag); }
+\end{lstlisting}
+\end{minipage}\par
 
 \subsection{Giải mã encoder bằng bảng tra}
 Trạng thái hai kênh được mã hóa thành 2 bit $s=(A\ll1)\,|\,B$. Mỗi khi có thay đổi, chỉ số bảng tra $k=(s_{\text{cũ}}\ll2)\,|\,s_{\text{mới}}$ (0--15) cho ra $+1$, $-1$ hoặc $0$ (chuyển trạng thái không hợp lệ bị bỏ qua). Bảng 16 phần tử được lưu trong Flash (\texttt{PROGMEM}). Cách làm này đếm được cả 4 sườn của mỗi chu kỳ xung ($\times4$) và tự xác định chiều quay.
 
+Bảng~\ref{tab:enctransition} liệt kê đầy đủ 16 trường hợp của bảng tra (giá trị mặc định, khi định nghĩa \texttt{ENC\_INVERT} mọi dấu được đảo ngược). Đường chéo chính ứng với ``không đổi trạng thái'', còn các ô đổi cả hai bit cùng lúc là chuyển trạng thái không hợp lệ (thường do nhiễu hoặc bỏ lỡ một sườn) và được tính bằng 0.
+
+\begin{table}[H]
+\centering\small
+\caption{Bảng tra chuyển trạng thái encoder (hàng: trạng thái cũ, cột: trạng thái mới)}
+\label{tab:enctransition}
+\begin{tabular}{@{}c|cccc@{}}
+\toprule
+\textbf{Cũ $\backslash$ Mới} & \texttt{00} & \texttt{01} & \texttt{10} & \texttt{11}\\
+\midrule
+\texttt{00} & 0 & $+1$ & $-1$ & \textcolor{gray}{0 (lỗi)}\\
+\texttt{01} & $-1$ & 0 & \textcolor{gray}{0 (lỗi)} & $+1$\\
+\texttt{10} & $+1$ & \textcolor{gray}{0 (lỗi)} & 0 & $-1$\\
+\texttt{11} & \textcolor{gray}{0 (lỗi)} & $-1$ & $+1$ & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+Trình tự Gray \texttt{00}$\to$\texttt{01}$\to$\texttt{11}$\to$\texttt{10}$\to$\texttt{00} cho bốn lần $+1$ (một chu kỳ xung, quay một chiều); trình tự ngược lại cho bốn lần $-1$.
+
 \subsection{Bộ lọc nhiễu encoder kiểu STM32}
-Khi \texttt{ENC\_FILTER\_N} $>1$, encoder không dùng ngắt ngoài INT0/INT1 mà được Timer1 (chế độ CTC) lấy mẫu ở \SI{80}{\kilo\hertz}. Một kênh chỉ được công nhận đổi mức khi có $N=4$ mẫu liên tiếp cùng mức mới, tương tự bộ lọc đầu vào ICxF của STM32. Các xung nhiễu ngắn hơn
+Khi \texttt{ENC\_FILTER\_N} $>1$, encoder không dùng external interrupt INT0/INT1 mà được Timer1 (chế độ CTC) lấy mẫu ở \SI{80}{\kilo\hertz}. Một kênh chỉ được công nhận đổi mức khi có $N=4$ mẫu liên tiếp cùng mức mới, tương tự bộ lọc đầu vào ICxF của STM32. Các xung nhiễu ngắn hơn
 \begin{equation}
   t_{min}=\frac{N}{f_s}=\frac{4}{80\,000}=\SI{50}{\micro\second}
 \end{equation}
-sẽ bị loại bỏ. Phần tính toán chi tiết về giới hạn tốc độ được trình bày ở mục~\ref{sec:encoder}.
+sẽ bị loại bỏ. Phần tính toán chi tiết về giới hạn tốc độ được trình bày ở mục~\ref{sec:encoder}. Hình~\ref{fig:encfilter} minh họa hoạt động của bộ lọc trên một kênh: gai nhiễu dài 2 mẫu bị bỏ qua, còn sườn thật chỉ được công nhận sau 4 mẫu liên tiếp.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.42cm,y=0.75cm,thick]
+  \node[left,font=\small] at (0,2.5) {Kênh A (thô)};
+  \node[left,font=\small] at (0,1.25) {Bộ đếm \texttt{s\_na}};
+  \node[left,font=\small] at (0,0) {Kênh A (đã lọc)};
+  % raw: glitch at 4-6, real edge at 14
+  \draw[blk] (0,2.1) -- (4,2.1) -- (4,2.9) -- (6,2.9) -- (6,2.1) -- (14,2.1) -- (14,2.9) -- (26,2.9);
+  % samples
+  \foreach \x in {1,...,25}{\draw[gray!50,thin] (\x,-0.4) -- (\x,3.1);}
+  % counter values
+  \foreach \x/\v in {5/1,6/2,7/0,15/1,16/2,17/3,18/4}{\node[font=\scriptsize] at (\x-0.5,1.25) {\v};}
+  % filtered
+  \draw[hustred] (0,-0.4) -- (18,-0.4) -- (18,0.4) -- (26,0.4);
+  \draw[decorate,decoration={brace,amplitude=3pt}] (4,3.2) -- node[above=3pt,font=\scriptsize]{gai nhiễu: bỏ qua} (6,3.2);
+  \draw[<->,thin] (14,-0.8) -- node[below,font=\scriptsize]{$N/f_s=\SI{50}{\micro\second}$} (18,-0.8);
+  \node[font=\scriptsize,anchor=west] at (19,3.4) {1 vạch = 1 mẫu ($\SI{12.5}{\micro\second}$)};
+\end{tikzpicture}
+\caption{Hoạt động của bộ lọc encoder với $N=4$}
+\label{fig:encfilter}
+\end{figure}
+
+Bảng~\ref{tab:encmodes} so sánh hai chế độ đọc encoder mà firmware hỗ trợ, chọn bằng một hằng số trong \texttt{config.h}.
+
+\begin{table}[H]
+\centering\small
+\caption{Hai chế độ đọc encoder}
+\label{tab:encmodes}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tiêu chí} & \textbf{\texttt{ENC\_FILTER\_N = 1}} & \textbf{\texttt{ENC\_FILTER\_N = 4} (mặc định)}\\
+\midrule
+Nguồn kích & External interrupt INT0/INT1, mọi sườn & Timer1 CTC, lấy mẫu \SI{80}{\kilo\hertz}\\
+Tải CPU & Tỉ lệ với tốc độ quay (thấp) & Cố định, khoảng 30--40\,\%\\
+Chống nhiễu & Không -- mỗi gai nhiễu là một lần đếm sai & Loại bỏ xung ngắn hơn \SI{50}{\micro\second}\\
+Độ trễ & Vài \si{\micro\second} & \SI{50}{\micro\second}\\
+Phù hợp khi & Dây encoder ngắn, môi trường ít nhiễu & Dây dài, gần động cơ và tầng công suất\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Đoạn mã~\ref{lst:encoder} gộp cả hai thuật toán: bộ đếm $N$ mẫu cho từng kênh và bước tra bảng khi mức đã lọc thay đổi.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Bảng tra giải mã và ISR lọc encoder (trích \texttt{encoder\_mini.cpp})},label={lst:encoder}]
+/* index = (old << 2) | new, state = (A << 1) | B */
+#ifdef ENC_INVERT                            /* defined in config.h */
+static const int8_t kTable[16] PROGMEM = {0,-1,1,0, 1,0,0,-1, -1,0,0,1, 0,1,-1,0};
+#else
+static const int8_t kTable[16] PROGMEM = {0,1,-1,0, -1,0,0,1, 1,0,0,-1, 0,-1,1,0};
+#endif
+
+ISR(TIMER1_COMPA_vect)                       /* 80 kHz, CTC */
+{
+    uint8_t p = PIND, changed = 0;
+
+    uint8_t a = (p & _BV(ENC_A_BIT)) ? 1 : 0;
+    if (a != s_fa) { if (++s_na >= ENC_FILTER_N) { s_fa = a; s_na = 0; changed = 1; } }
+    else           s_na = 0;
+
+    uint8_t b = (p & _BV(ENC_B_BIT)) ? 1 : 0;
+    if (b != s_fb) { if (++s_nb >= ENC_FILTER_N) { s_fb = b; s_nb = 0; changed = 1; } }
+    else           s_nb = 0;
+
+    if (changed) {
+        uint8_t cur = (uint8_t)((s_fa << 1) | s_fb);
+        s_count += (int8_t)pgm_read_byte(&kTable[(s_prev << 2) | cur]);
+        s_prev = cur;
+    }
+}
+\end{lstlisting}
+\end{minipage}\par
 
 \subsection{Bộ điều khiển PID dấu phẩy tĩnh}
 ATmega88PA không có bộ xử lý số thực (FPU); phép toán \texttt{float} được giả lập bằng phần mềm, chậm và tốn Flash. Vì vậy, các hệ số PID được biểu diễn ở dạng dấu phẩy tĩnh \textbf{Q8} (nhân với 256), chuyển đổi lúc biên dịch bằng macro \texttt{MOTION\_GAIN(x)}. Thuật toán đầy đủ và cách chọn hệ số được trình bày ở mục~\ref{sec:pid}.
 
+Phép chuyển đổi và các hệ số khai báo trong \texttt{config.h} như sau; vì macro chỉ chứa hằng số, trình biên dịch tính sẵn kết quả và không có mã \texttt{float} nào được sinh ra trong Flash:
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Hệ số PID và macro chuyển sang Q8 (trích \texttt{config.h}, \texttt{motion.h})},label={lst:gains}]
+#define MOTION_GAIN(x)   ((int16_t)((x) * 256.0f + 0.5f))   /* motion.h */
+
+#define MOTION_KP        0.03f     /* -> 8   (0.03125)  */
+#define MOTION_KI        0.2f      /* -> 51  (0.1992)   */
+#define MOTION_KD        0         /* -> 0              */
+#define MOTION_KFF       0.085f    /* -> 22  (0.0859)   */
+#define MOTION_ACCEL     6000      /* setpoint ramp, rpm/s */
+\end{lstlisting}
+\end{minipage}\par
+
+Mỗi \SI{50}{\milli\second}, hàm \texttt{motion\_update()} (Đoạn mã~\ref{lst:pid}) thực hiện đúng một bước điều khiển theo thứ tự:
+\begin{enumerate}
+  \item \textbf{Setpoint ramp:} tiến \texttt{s\_setpoint} về \texttt{s\_target} tối đa \texttt{s\_step} = 300\,rpm mỗi bước;
+  \item \textbf{Sai số} $e$ = setpoint $-$ tốc độ đo, kẹp trong $\pm32000$ để phép nhân 32 bit không tràn;
+  \item \textbf{Khâu P:} $K_p^{Q8}\cdot e$ rồi dịch phải 8 bit;
+  \item \textbf{Khâu D} lấy theo giá trị đo và lọc thông thấp $1/4$ (với $K_d=0$ khâu này bằng 0 nhưng vẫn giữ sẵn trong mã);
+  \item \textbf{Feed-forward:} $K_{ff}^{Q8}\cdot\text{setpoint}$ rồi dịch phải 8 bit;
+  \item \textbf{Khâu I} cộng dồn ở dạng Q16, kẹp trong $\pm255$, và bị ``đóng băng'' nếu đầu ra đã bão hòa cùng chiều với sai số (anti-windup);
+  \item \textbf{Bão hòa} tổng về $\pm255$ và gửi ra \texttt{motor\_set()}.
+\end{enumerate}
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Một bước PID trong \texttt{motion\_update()} (trích \texttt{motion.c})},label={lst:pid}]
+/* --- setpoint ramp (rising side; falling side is symmetric) --- */
+if (s_setpoint < s_target) {
+    int32_t v = (int32_t)s_setpoint + s_step;
+    s_setpoint = (v > s_target) ? s_target : (int16_t)v;
+}
+int32_t e  = (int32_t)s_setpoint - measured;
+int32_t p  = ((int32_t)s_kp * e) >> 8;                       /* Q8 -> duty */
+
+/* D on measurement, low-pass filtered */
+int32_t draw = -((s_kd_dt * (int32_t)(measured - s_prev_meas)) >> 8);
+s_prev_meas  = measured;
+s_dfilt     += (int16_t)((draw - s_dfilt) >> MOTION_D_FILTER_SHIFT);
+int32_t d    = s_dfilt >> 8;
+
+int32_t ff = ((int32_t)s_kff * s_setpoint) >> 8;             /* feed-forward */
+
+/* I (Q16) with clamp + conditional integration (anti-windup) */
+const int32_t imax = (int32_t)MOTION_OUT_MAX << 16;
+int32_t i_new = s_integ + s_ki_dt * e;
+if (i_new >  imax) i_new =  imax;
+if (i_new < -imax) i_new = -imax;
+
+int32_t out = p + (i_new >> 16) + d + ff;
+if (out > MOTION_OUT_MAX)       { out =  MOTION_OUT_MAX; if (e > 0) i_new = s_integ; }
+else if (out < -MOTION_OUT_MAX) { out = -MOTION_OUT_MAX; if (e < 0) i_new = s_integ; }
+s_integ = i_new;
+motor_set((int16_t)out);
+\end{lstlisting}
+\end{minipage}\par
+Mọi phép nhân hệ số đều là số nguyên 32 bit theo sau bởi phép dịch phải 8 bit (chia 256), nên không có phép toán \texttt{float} nào trong vòng điều khiển.
+
 \subsection{Nhận lệnh UART}
-Ngắt \texttt{USART\_RX} chỉ làm một việc: chép byte vào bộ đệm vòng 32 byte. Hàm \texttt{uart\_poll\_int()} trong vòng lặp chính lấy từng ký tự ra, tích lũy chữ số, nhận dấu `\texttt{-}' ở đầu, và trả về một số nguyên khi gặp `\texttt{\textbackslash n}' hoặc `\texttt{\textbackslash r}'. Trạng thái bộ phân tích được giữ giữa các lần gọi nên một dòng lệnh có thể đến rời rạc. Tốc độ baud dùng chế độ U2X:
+Interrupt \texttt{USART\_RX} chỉ làm một việc: chép byte vào bộ đệm vòng 32 byte. Hàm \texttt{uart\_poll\_int()} trong vòng lặp chính lấy từng ký tự ra, tích lũy chữ số, nhận dấu `\texttt{-}' ở đầu, và trả về một số nguyên khi gặp `\texttt{\textbackslash n}' hoặc `\texttt{\textbackslash r}'. Trạng thái bộ phân tích được giữ giữa các lần gọi nên một dòng lệnh có thể đến rời rạc. Baud rate dùng chế độ U2X:
 \begin{equation}
   UBRR=\frac{f_{CPU}}{8\cdot\text{baud}}-1=\frac{16\cdot10^6}{8\times115200}-1\approx16,\qquad
   \text{baud}_{\text{thực}}=\frac{16\cdot10^6}{8\times17}=117\,647\ (+2{,}1\,\%).
 \end{equation}
 
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Khởi tạo USART0 và ISR nhận vào bộ đệm vòng (trích \texttt{uart.c})},label={lst:uart}]
+ISR(USART_RX_vect)
+{
+    uint8_t d = UDR0;
+    uint8_t n = (s_head + 1) & RX_MASK;        /* RX_MASK = 32 - 1 */
+    if (n != s_tail) {                         /* drop byte if the buffer is full */
+        s_rx[s_head] = d;
+        s_head = n;
+    }
+}
+
+void uart_init(void)
+{
+    UBRR0  = UART_UBRR;                        /* = 16 at 115200 baud, U2X */
+    UCSR0A = _BV(U2X0);
+    UCSR0C = _BV(UCSZ01) | _BV(UCSZ00);        /* 8N1 */
+    UCSR0B = _BV(RXEN0) | _BV(RXCIE0);         /* RX + RX interrupt, TX off */
+}
+\end{lstlisting}
+\end{minipage}\par
+
 \section{Nạp chương trình và gỡ lỗi với PlatformIO}
 
 \subsection{Môi trường phát triển}
-Firmware được phát triển trên \textbf{Visual Studio Code + PlatformIO}. Cấu hình dự án (\texttt{platformio.ini}):
+Firmware được phát triển trên \textbf{Visual Studio Code + PlatformIO}. Dự án theo cấu trúc thư mục chuẩn của PlatformIO:
+\begin{itemize}
+  \item \texttt{src/} -- toàn bộ mã nguồn \texttt{.c/.cpp/.h} của Bảng~\ref{tab:modules};
+  \item \texttt{include/}, \texttt{lib/} -- dành cho header và thư viện dùng chung (để trống, vì mọi driver đều nằm trong \texttt{src/});
+  \item \texttt{test/} -- các ca kiểm thử chạy trên máy tính (host test);
+  \item \texttt{platformio.ini} -- khai báo chip, framework và lệnh nạp.
+\end{itemize}
+ Cấu hình dự án (\texttt{platformio.ini}):
+\par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[language={},caption={Tệp cấu hình platformio.ini},label={lst:pio}]
 [env:ATmega88P]
 platform  = atmelavr
@@ -271,6 +555,7 @@ upload_protocol = custom
 upload_port     = COM10
 upload_command  = avrdude -C "$PROJECT_PACKAGES_DIR/tool-avrdude/avrdude.conf" -v -p m88p -c avrisp -P $UPLOAD_PORT -b 19200 -U flash:w:$SOURCE:i
 \end{lstlisting}
+\end{minipage}\par
 \texttt{upload\_protocol = custom} cho phép gọi trực tiếp \texttt{avrdude} với lập trình viên \texttt{avrisp} (giao thức STK500v1 của sketch \emph{ArduinoISP}) ở tốc độ \SI{19200}{baud}.
 
 \subsection{Mạch nạp: Arduino Nano làm ISP qua SPI}
@@ -298,27 +583,43 @@ upload_command  = avrdude -C "$PROJECT_PACKAGES_DIR/tool-avrdude/avrdude.conf" -
 \label{fig:isp}
 \end{figure}
 
+Hình~\ref{fig:custom_debugger} là mạch nạp thực tế nhóm sử dụng: Arduino Nano chạy ArduinoISP, đi dây sẵn tới đầu nối tương ứng với J6 của \proj.
+
+Mạch nạp được chế tạo theo ba bước:
+\begin{enumerate}
+  \item Nạp sketch \emph{ArduinoISP} vào Arduino Nano bằng Arduino IDE như một sketch thông thường (qua bootloader của chính Nano).
+  \item Đi dây 5 sợi từ D10, D11, D12, D13 và GND của Nano tới đầu nối 5 chân tương ứng với thứ tự chân của J6 (RESET, MOSI, MISO, SCK, GND), để cắm vào bo theo một chiều duy nhất, tránh cắm nhầm.
+  \item Hàn tụ \SI{10}{\micro\farad} giữa chân RESET và GND của Nano, vô hiệu hóa tính năng tự reset khi mở cổng COM để Nano luôn chạy ArduinoISP.
+\end{enumerate}
+Ba đèn LED tùy chọn trên D7, D8, D9 của sketch ArduinoISP (lập trình, lỗi, heartbeat) giúp quan sát trạng thái nạp mà không cần mở cửa sổ log của \texttt{avrdude}.
+
+\begin{figure}[H]
+\centering
+\hinh[0.7\linewidth]{figures/custom_debugger.png}{Ảnh mạch nạp thực tế: Arduino Nano làm ISP}
+\caption{Mạch nạp thực tế: Arduino Nano làm ISP}
+\label{fig:custom_debugger}
+\end{figure}
+
 \begin{ghichu}[Lưu ý khi nạp]
 \begin{itemize}[leftmargin=*]
   \item Đầu nối J6 \textbf{không có chân cấp nguồn}, vì vậy bo \proj{} phải được cấp nguồn \SI{12}{\volt} qua J1 trong khi nạp (GND chung với Arduino Nano qua chân 5 của J6).
   \item Gắn tụ \SI{10}{\micro\farad} giữa RESET và GND của Arduino Nano \emph{sau khi} đã nạp sketch ArduinoISP, để Nano không tự reset khi \texttt{avrdude} mở cổng COM.
   \item Chip ATmega88PA mới xuất xưởng chạy bằng dao động RC nội \SI{1}{\mega\hertz} (CKDIV8). Trước lần nạp đầu tiên cần ghi fuse để chuyển sang thạch anh ngoài \SI{16}{\mega\hertz}:\\
   \texttt{avrdude -p m88p -c avrisp -P COM10 -b 19200 -U lfuse:w:0xFF:m -U hfuse:w:0xDF:m -U efuse:w:0xF9:m}\\
-  \bosung{xác nhận giá trị fuse nhóm đã dùng}
 \end{itemize}
 \end{ghichu}
 
 \subsection{Quy trình build -- nạp -- gỡ lỗi}
 \begin{enumerate}
-  \item \textbf{Build} (\texttt{pio run} hoặc nút \checkmark{} trên thanh trạng thái): PlatformIO biên dịch bằng \texttt{avr-gcc} và in ra mức sử dụng bộ nhớ \texttt{RAM: \ldots\% Flash: \ldots\%} -- chỉ số quan trọng nhất với chip 8\,KB. \bosung{dán kết quả RAM/Flash thực tế}
+  \item \textbf{Build} (\texttt{pio run} hoặc nút \checkmark{} trên thanh trạng thái): PlatformIO biên dịch bằng \texttt{avr-gcc} và in ra mức sử dụng bộ nhớ \texttt{RAM: 15\% Flash: 75.2\%} -- chỉ số quan trọng nhất với chip 8\,KB.
   \item \textbf{Upload} (\texttt{pio run -t upload} hoặc nút $\rightarrow$): gọi \texttt{avrdude} qua Arduino Nano; avrdude tự đọc lại (verify) sau khi ghi.
   \item \textbf{Kiểm tra UART}: mở \emph{Serial Monitor} của PlatformIO (\texttt{pio device monitor -b 115200}) bằng một mạch USB--UART nối vào J3, gõ lệnh tốc độ (ví dụ \texttt{200}) và quan sát giá trị \texttt{Target} trên TFT.
 \end{enumerate}
 
 Do Arduino Nano/ArduinoISP chỉ có chức năng \emph{nạp} (không hỗ trợ debugWIRE để đặt breakpoint), nhóm áp dụng các kỹ thuật gỡ lỗi sau:
 \begin{itemize}
-  \item \textbf{Màn hình TFT làm cửa sổ quan sát:} tốc độ đo, tốc độ đặt, chế độ và trạng thái được hiển thị liên tục, thay thế cho \texttt{Serial.print()} (cổng TX không được dùng).
-  \item \textbf{Chế độ vòng hở} \texttt{APP\_OPEN\_LOOP = 1}: tốc độ đặt được đưa thẳng ra PWM, bỏ qua PID -- dùng để kiểm tra riêng phần cứng (chiết áp, cầu H, động cơ, encoder) trước khi đóng vòng.
+  \item \textbf{Màn hình TFT làm cửa sổ quan sát:} tốc độ đo, setpoint, chế độ và trạng thái được hiển thị liên tục, thay thế cho \texttt{Serial.print()} (cổng TX không được dùng).
+  \item \textbf{Chế độ open-loop} \texttt{APP\_OPEN\_LOOP = 1}: setpoint được đưa thẳng ra PWM, bỏ qua PID -- dùng để kiểm tra riêng phần cứng (potentiometer, cầu H, động cơ, encoder) trước khi đóng vòng.
   \item \textbf{Máy hiện sóng tại các test point}: TP4/TP5 (encoder), chân IN1/IN2 (PWM), các ray nguồn TP1--TP3, TP6 (Chương~\ref{ch:lapdat}).
-  \item \textbf{Kiểm thử trên máy tính (host test):} các module logic như nút nhấn và ứng dụng được biên dịch cho máy tính với các tệp giả lập thanh ghi AVR (\texttt{mock\_avr}), chạy các ca kiểm thử tự động; đồng thời một bước ``smoke test'' biên dịch và liên kết toàn bộ firmware cho \texttt{atmega88pa} mà không cần nạp vào bo.
+  \item \textbf{Host test:} các module logic như nút nhấn và ứng dụng được biên dịch cho máy tính với các tệp mock thanh ghi AVR (\texttt{mock\_avr}), chạy các ca kiểm thử tự động; đồng thời một bước ``smoke test'' biên dịch và liên kết toàn bộ firmware cho \texttt{atmega88pa} mà không cần nạp vào bo.
 \end{itemize}

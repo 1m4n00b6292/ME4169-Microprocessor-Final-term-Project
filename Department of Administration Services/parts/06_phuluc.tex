@@ -36,9 +36,9 @@ Mã nguồn đầy đủ được lưu tại kho GitHub của nhóm:\\
 \lstinputlisting[caption={st7735\_mini.h}]{firmware/src/st7735_mini.h}
 \lstinputlisting[caption={st7735\_mini.c}]{firmware/src/st7735_mini.c}
 
-\chapter{Sơ đồ nguyên lý}
+\chapter{Schematic}
 \label{app:schematic}
-Sơ đồ nguyên lý đầy đủ của \proj{} (xuất từ KiCad) được trình bày ở trang sau, xoay ngang khổ A4.
+Schematic đầy đủ của \proj{} (xuất từ KiCad) được trình bày ở trang sau, xoay ngang khổ A4.
 
 \begin{center}
 \includegraphics[height=\linewidth,angle=90,page=1]{sch/VIXULY_schematic.pdf}
@@ -47,7 +47,7 @@ Sơ đồ nguyên lý đầy đủ của \proj{} (xuất từ KiCad) được tr
 \chapter{Danh sách linh kiện đầy đủ (BOM)}
 \label{app:bom}
 
-Bảng~\ref{tab:bom} là danh sách linh kiện đầy đủ của \proj{}, bao gồm cả linh kiện thụ động, nút nhấn và đầu nối, được trích trực tiếp từ sơ đồ nguyên lý KiCad và nhóm theo khối chức năng.
+Bảng~\ref{tab:bom} là danh sách linh kiện đầy đủ của \proj{}, bao gồm cả linh kiện thụ động, nút nhấn và đầu nối, được trích trực tiếp từ schematic KiCad và nhóm theo khối chức năng.
 
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{2.8cm}c>{\raggedright\arraybackslash}p{5.1cm}@{}}
@@ -64,7 +64,7 @@ U2 & ATmega88PA-A & TQFP-32 & 1 & Vi điều khiển chính\\
 Y1 & \SI{16}{\mega\hertz} & SMD 3225 & 1 & Thạch anh dao động\\
 C7, C8 & \SI{22}{\pico\farad} & 0603 & 2 & Tụ tải thạch anh\\
 L1 / R1 & \SI{10}{\micro\henry} / \SI{22}{\ohm} & 0603 & 2 & Lọc nguồn AVCC (+5VA)\\
-C1--C3, C6 & \SI{100}{\nano\farad}, \SI{10}{\nano\farad} & 0603 & 4 & Tụ thoát VCC/AVCC/AREF\\
+C1--C3, C6 & \SI{100}{\nano\farad}, \SI{10}{\nano\farad} & 0603 & 4 & Decoupling capacitor VCC/AVCC/AREF\\
 SW3, R6, C21 & Nút nhấn, \SI{10}{\kilo\ohm}, \SI{100}{\nano\farad} & B3F, 0603 & 3 & Mạch RESET\\
 \multicolumn{5}{@{}l}{\cellcolor{pwrfill}\textit{Khối nguồn và bảo vệ}}\\
 Q1 & CSD25404Q3 & VSON-8 3,3$\times$3,3 & 1 & P-MOSFET chống ngược cực\\
@@ -80,13 +80,13 @@ C4, C17 & \SI{220}{\micro\farad} & Hóa 6,3$\times$7,7 & 2 & Tụ bulk bus \SI{1
 \multicolumn{5}{@{}l}{\cellcolor{blkfill}\textit{Khối công suất}}\\
 U5 & DRV8220DSG & WSON-8 2$\times$2 & 1 & Cầu H \SI{18}{\volt}/\SI{1.76}{\ampere}\\
 JP1, R10 & Jumper hàn, \SI{10}{\kilo\ohm} & -- & 2 & Chọn chế độ PWM / PH-EN\\
-C18 & \SI{100}{\nano\farad} & 0603 & 1 & Tụ thoát VM\\
+C18 & \SI{100}{\nano\farad} & 0603 & 1 & Decoupling capacitor VM\\
 M1 & Domino 2 chân & MKDS 5,08 & 1 & Đầu ra động cơ\\
 \multicolumn{5}{@{}l}{\cellcolor{iofill}\textit{Khối giao diện}}\\
-U4 & TXB0106RGY & VQFN-16 & 1 & Chuyển mức \SI{5}{\volt}$\leftrightarrow$\SI{3.3}{\volt} cho TFT\\
+U4 & TXB0106RGY & VQFN-16 & 1 & Level shifter \SI{5}{\volt}$\leftrightarrow$\SI{3.3}{\volt} cho TFT\\
 R9, R12 & \SI{30.1}{\kilo\ohm}, \SI{60.4}{\kilo\ohm} & 0603 & 2 & Phân áp chân OE\\
-C15, C16 & \SI{100}{\nano\farad} & 0603 & 2 & Tụ thoát VCCA/VCCB\\
-RV1 & Chiết áp Alps RK097 & -- & 1 & Đặt tốc độ\\
+C15, C16 & \SI{100}{\nano\farad} & 0603 & 2 & Decoupling capacitor VCCA/VCCB\\
+RV1 & Potentiometer Alps RK097 & -- & 1 & Đặt tốc độ\\
 SW1, SW2 & Nút nhấn Omron B3F & -- & 2 & Nút RUN, STOP\\
 R3, R4, C19, C20 & \SI{10}{\kilo\ohm}, \SI{100}{\nano\farad} & 0603 & 4 & Kéo xuống + lọc RC nút nhấn\\
 D2, D3 & LED & 1206 & 2 & LED STOP, RUN\\
@@ -127,9 +127,9 @@ H1--H4 & Lỗ M3 & $\varnothing$\SI{3.2}{\milli\metre} & 4 & Lỗ bắt vít\\
 \textbf{Tệp} & \textbf{Nội dung}\\
 \midrule
 \texttt{VI XU LY-F\_Cu.gbr} / \texttt{-B\_Cu.gbr} & Lớp đồng trên / dưới\\
-\texttt{VI XU LY-F\_Mask.gbr} / \texttt{-B\_Mask.gbr} & Mặt nạ hàn\\
-\texttt{VI XU LY-F\_Silkscreen.gbr} / \texttt{-B\_Silkscreen.gbr} & Lớp in lụa\\
-\texttt{VI XU LY-F\_Paste.gbr} / \texttt{-B\_Paste.gbr} & Lớp kem hàn (stencil)\\
+\texttt{VI XU LY-F\_Mask.gbr} / \texttt{-B\_Mask.gbr} & Solder mask\\
+\texttt{VI XU LY-F\_Silkscreen.gbr} / \texttt{-B\_Silkscreen.gbr} & Silkscreen\\
+\texttt{VI XU LY-F\_Paste.gbr} / \texttt{-B\_Paste.gbr} & Paste (stencil)\\
 \texttt{VI XU LY-Edge\_Cuts.gbr} & Đường viền bo mạch\\
 \texttt{VI XU LY.drl}, \texttt{VI XU LY-drl\_map.gbr} & Tệp khoan và bản đồ khoan\\
 \texttt{VI XU LY-job.gbrjob} & Tệp mô tả công việc (Gerber job)\\

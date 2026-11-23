@@ -10,10 +10,10 @@
 Bo mạch được lắp ráp và kiểm tra theo từng khối, từ nguồn tới tải, để nếu có lỗi thì khoanh vùng được ngay và không làm hỏng các linh kiện đắt tiền:
 \begin{enumerate}
   \item \textbf{Khối bảo vệ và nguồn:} hàn J1, Q1, D1, R2, U1, L2, các tụ và cầu phân áp R5/R7, U3. Cấp \SI{12}{\volt} qua nguồn có giới hạn dòng (\SI{100}{\milli\ampere}), kiểm tra các ray nguồn và thử cắm ngược cực.
-  \item \textbf{Khối vi điều khiển:} hàn U2, Y1, các tụ thoát, mạch reset, J6. Ghi fuse và nạp một chương trình nháy LED để xác nhận MCU chạy đúng \SI{16}{\mega\hertz}.
-  \item \textbf{Khối giao diện:} U4, J2, nút nhấn, LED, chiết áp; cắm màn hình và kiểm tra hiển thị.
-  \item \textbf{Khối công suất:} U5, tụ VM, M1. Chạy thử ở chế độ vòng hở (\texttt{APP\_OPEN\_LOOP = 1}).
-  \item \textbf{Tích hợp:} nối encoder, nạp firmware vòng kín và tinh chỉnh PID.
+  \item \textbf{Khối vi điều khiển:} hàn U2, Y1, các decoupling capacitor, mạch reset, J6. Ghi fuse và nạp một chương trình nháy LED để xác nhận MCU chạy đúng \SI{16}{\mega\hertz}.
+  \item \textbf{Khối giao diện:} U4, J2, nút nhấn, LED, potentiometer; cắm màn hình và kiểm tra hiển thị.
+  \item \textbf{Khối công suất:} U5, tụ VM, M1. Chạy thử ở chế độ open-loop (\texttt{APP\_OPEN\_LOOP = 1}).
+  \item \textbf{Tích hợp:} nối encoder, nạp firmware closed-loop và tinh chỉnh PID.
 \end{enumerate}
 
 \begin{table}[H]
@@ -22,7 +22,7 @@ Bo mạch được lắp ráp và kiểm tra theo từng khối, từ nguồn t�
 \label{tab:rails}
 \begin{tabular}{@{}llccc@{}}
 \toprule
-\textbf{Điểm đo} & \textbf{Ray} & \textbf{Lý thuyết} & \textbf{Đo được} & \textbf{Gợn sóng (p-p)}\\
+\textbf{Điểm đo} & \textbf{Ray} & \textbf{Lý thuyết} & \textbf{Đo được} & \textbf{Ripple (p-p)}\\
 \midrule
 TP2 & +12V (sau chống ngược cực) & $\approx\SI{12.0}{\volt}$ & \bosung{} & \bosung{}\\
 TP3 & +5V & \SI{4.98}{\volt} & \bosung{} & \bosung{}\\
@@ -49,7 +49,7 @@ Các phép đo được thực hiện bằng máy hiện sóng \bosung{hãng, mo
 \end{figure}
 
 \subsection{Tín hiệu encoder}
-Đo đồng thời TP4 (ENC\_A) và TP5 (ENC\_B). Hai kênh phải là xung vuông lệch pha \ang{90} (cầu phương); kênh nào sớm pha hơn cho biết chiều quay. Dạng sóng lý tưởng được minh họa ở Hình~\ref{fig:quad}.
+Đo đồng thời TP4 (ENC\_A) và TP5 (ENC\_B). Hai kênh phải là xung vuông lệch pha \ang{90} (quadrature); kênh nào sớm pha hơn cho biết chiều quay. Dạng sóng lý tưởng được minh họa ở Hình~\ref{fig:quad}.
 
 \begin{figure}[H]
 \centering
@@ -64,7 +64,7 @@ Các phép đo được thực hiện bằng máy hiện sóng \bosung{hãng, mo
   \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (1,-0.7) -- (5,-0.7) node[midway,below=3pt,font=\scriptsize]{1 chu kỳ = 4 đếm ($\times4$)};
   \node[font=\scriptsize,align=left,anchor=west] at (14,4.4) {A sớm pha \ang{90} so với B\\$\Rightarrow$ một chiều quay};
 \end{tikzpicture}
-\caption{Dạng sóng encoder cầu phương lý tưởng và 4 trạng thái (A,B) trong một chu kỳ}
+\caption{Dạng sóng quadrature encoder lý tưởng và 4 trạng thái (A,B) trong một chu kỳ}
 \label{fig:quad}
 \end{figure}
 
@@ -77,16 +77,16 @@ Các phép đo được thực hiện bằng máy hiện sóng \bosung{hãng, mo
 
 \subsection{Các tín hiệu khác}
 \begin{itemize}
-  \item \textbf{Gợn sóng ray +5V} tại TP3 (chế độ AC coupling, giới hạn băng thông \SI{20}{\mega\hertz}): kỳ vọng thấy thành phần \SI{500}{\kilo\hertz} của buck.
+  \item \textbf{Ripple ray +5V} tại TP3 (chế độ AC coupling, giới hạn băng thông \SI{20}{\mega\hertz}): kỳ vọng thấy thành phần \SI{500}{\kilo\hertz} của buck.
   \item \textbf{Khung UART} tại chân RX (J3): 1 bit start, 8 bit dữ liệu, 1 bit stop; độ rộng 1 bit $\approx\SI{8.7}{\micro\second}$ ở \SI{115200}{baud}.
   \item \textbf{SPI tới TFT} tại đầu ra TXB0106: xung SCK \SI{8}{\mega\hertz}, biên độ \SI{3.3}{\volt}.
 \end{itemize}
 
 \begin{figure}[H]
 \centering
-\begin{subfigure}{0.49\linewidth}\centering\hinh[\linewidth]{figures/osc_ripple.png}{Gợn sóng ray +5V}\caption{Gợn sóng ray +5V}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering\hinh[\linewidth]{figures/osc_ripple.png}{Ripple ray +5V}\caption{Ripple ray +5V}\end{subfigure}\hfill
 \begin{subfigure}{0.49\linewidth}\centering\hinh[\linewidth]{figures/osc_uart.png}{Khung UART khi gửi ``200\textbackslash n''}\caption{Khung UART}\end{subfigure}
-\caption{Đo gợn sóng nguồn và tín hiệu UART}
+\caption{Đo ripple nguồn và tín hiệu UART}
 \label{fig:osc_other}
 \end{figure}
 
@@ -109,7 +109,7 @@ Firmware đo tốc độ theo phương pháp \textbf{đếm xung trong cửa s�
 \end{equation}
 
 \subsection{Tần số tín hiệu và giới hạn tốc độ}
-Ở tốc độ đặt lớn nhất $n_{max}=\SI{2700}{rpm}$:
+Ở setpoint lớn nhất $n_{max}=\SI{2700}{rpm}$:
 \begin{align}
   f_A &= \frac{n_{max}}{60}\cdot PPR = \frac{2700}{60}\times20 = \SI{900}{\hertz},\\
   v_{max} &= \frac{n_{max}}{60}\cdot CPR = 45\times80 = 3600\ \text{đếm/s}\ \Rightarrow\ \Delta N = 180\ \text{đếm/cửa sổ}.
@@ -161,11 +161,11 @@ Bảng~\ref{tab:encoder} cho thấy nhược điểm của phương pháp M: ở
 \label{sec:pid}
 
 \subsection{Cấu trúc bộ điều khiển}
-Bộ điều khiển vận tốc gồm khâu PID kết hợp bù thuận (feed-forward). Ở dạng liên tục:
+Bộ điều khiển vận tốc gồm khâu PID kết hợp feed-forward. Ở dạng liên tục:
 \begin{equation}
   u(t) = K_{ff}\,r(t) + K_p\,e(t) + K_i\int_0^t e(\tau)\,d\tau - K_d\,\frac{dy(t)}{dt},\qquad e = r - y,
 \end{equation}
-trong đó $r$ là tốc độ đặt sau khâu giới hạn gia tốc (rpm), $y$ là tốc độ đo (rpm), $u$ là độ rộng xung ($-255\ldots255$). Khâu vi phân lấy theo \emph{giá trị đo} thay vì sai số để tránh ``cú đá'' khi tốc độ đặt thay đổi đột ngột.
+trong đó $r$ là setpoint sau khâu setpoint ramp (rpm), $y$ là tốc độ đo (rpm), $u$ là độ rộng xung ($-255\ldots255$). Khâu vi phân lấy theo \emph{giá trị đo} thay vì sai số để tránh ``cú đá'' khi setpoint thay đổi đột ngột.
 
 Rời rạc hóa với chu kỳ lấy mẫu $T_s=\SI{50}{\milli\second}$ ($k$ là chỉ số mẫu):
 \begin{align}
@@ -205,7 +205,7 @@ Hệ số tích phân theo mẫu được tính trước một lần (hàm \text
 \end{equation}
 
 \subsection{Ý nghĩa và cách chọn các hệ số}
-\paragraph{Bù thuận $K_{ff}$.} Ở trạng thái xác lập, tốc độ động cơ DC gần như tỉ lệ với điện áp trung bình, tức tỉ lệ với độ rộng xung. Nếu ở 100\,\% PWM ($u=255$) động cơ quay không tải ở $n_0$, thì $K_{ff}\approx255/n_0$. Với $K_{ff}=0{,}0859$, ta có $n_0\approx\SI{2970}{rpm}$ -- được xác định bằng thực nghiệm ở chế độ vòng hở. Tại tốc độ đặt tối đa \SI{2700}{rpm}, riêng khâu bù thuận đã cấp $u_{ff}=0{,}0859\times2700\approx232$, còn lại khoảng 23 đơn vị (9\,\%) dự trữ cho PID bù tải. Nhờ bù thuận, khâu PID chỉ phải xử lý \emph{phần sai lệch} do tải và phi tuyến, nên có thể dùng $K_p$ nhỏ, tránh dao động do nhiễu lượng tử.
+\paragraph{Feed-forward $K_{ff}$.} Ở trạng thái xác lập, tốc độ động cơ DC gần như tỉ lệ với điện áp trung bình, tức tỉ lệ với độ rộng xung. Nếu ở 100\,\% PWM ($u=255$) động cơ quay không tải ở $n_0$, thì $K_{ff}\approx255/n_0$. Với $K_{ff}=0{,}0859$, ta có $n_0\approx\SI{2970}{rpm}$ -- được xác định bằng thực nghiệm ở chế độ open-loop. Tại setpoint tối đa \SI{2700}{rpm}, riêng khâu feed-forward đã cấp $u_{ff}=0{,}0859\times2700\approx232$, còn lại khoảng 23 đơn vị (9\,\%) dự trữ cho PID bù tải. Nhờ feed-forward, khâu PID chỉ phải xử lý \emph{phần sai lệch} do tải và phi tuyến, nên có thể dùng $K_p$ nhỏ, tránh dao động do nhiễu lượng tử.
 
 \paragraph{Khâu tỉ lệ $K_p$.} Với sai số bằng đúng một mức lượng tử (\SI{15}{rpm}), khâu P chỉ đóng góp $0{,}03125\times15\approx0{,}47$ đơn vị duty -- nhỏ hơn 1 bước PWM, nên nhiễu đo không làm PWM ``rung''. Khi sai số lớn (ví dụ \SI{300}{rpm} khi có tải đột ngột), khâu P cấp $\approx9{,}4$ đơn vị.
 
@@ -213,16 +213,16 @@ Hệ số tích phân theo mẫu được tính trước một lần (hàm \text
 
 \paragraph{Khâu vi phân $K_d=0$.} Vì đo tốc độ có nhiễu lượng tử \SI{15}{rpm} và chu kỳ lấy mẫu dài, khâu D khuếch đại nhiễu nhiều hơn là cải thiện đáp ứng, nên được tắt.
 
-\paragraph{Chống bão hòa tích phân.} Tích phân bị giới hạn trong $\pm255$ và bị ``đóng băng'' khi đầu ra đã bão hòa mà sai số vẫn cùng dấu (conditional integration), tránh vọt lố lớn sau khi động cơ bị kẹt hoặc khi tăng tốc mạnh.
+\paragraph{Anti-windup.} Tích phân bị giới hạn trong $\pm255$ và bị ``đóng băng'' khi đầu ra đã bão hòa mà sai số vẫn cùng dấu (conditional integration), tránh vọt lố lớn sau khi động cơ bị kẹt hoặc khi tăng tốc mạnh.
 
-\paragraph{Giới hạn gia tốc.} Tốc độ đặt được tăng tối đa $6000\times0{,}05=300$ rpm mỗi chu kỳ, tức đi từ 0 tới \SI{2700}{rpm} trong $\approx\SI{0.45}{\second}$, giảm dòng khởi động và giật cơ khí.
+\paragraph{Setpoint ramp.} Setpoint được tăng tối đa $6000\times0{,}05=300$ rpm mỗi chu kỳ, tức đi từ 0 tới \SI{2700}{rpm} trong $\approx\SI{0.45}{\second}$, giảm dòng khởi động và giật cơ khí.
 
 \subsection{Quy trình tinh chỉnh}
 \begin{enumerate}
   \item Đặt \texttt{APP\_OPEN\_LOOP = 1}, tăng dần PWM để xác nhận chiều quay, chiều đếm encoder (\texttt{MOTOR\_INVERT}, \texttt{ENC\_INVERT}) và đo tốc độ không tải $n_0$ tại $u=255$.
-  \item Đóng vòng, đặt $K_p=K_i=K_d=0$, chọn $K_{ff}=255/n_0$: tốc độ đo phải gần với tốc độ đặt (sai số vài phần trăm).
+  \item Đóng vòng, đặt $K_p=K_i=K_d=0$, chọn $K_{ff}=255/n_0$: tốc độ đo phải gần với setpoint (sai số vài phần trăm).
   \item Tăng $K_i$ cho đến khi sai số xác lập biến mất trong khoảng \SIrange{0.5}{1}{\second} mà không dao động.
-  \item Tăng $K_p$ để cải thiện đáp ứng khi tải thay đổi, dừng khi giá trị hiển thị bắt đầu dao động quanh tốc độ đặt.
+  \item Tăng $K_p$ để cải thiện đáp ứng khi tải thay đổi, dừng khi giá trị hiển thị bắt đầu dao động quanh setpoint.
 \end{enumerate}
 
 \subsection{Mô phỏng đáp ứng bước}
@@ -238,9 +238,9 @@ Hệ số tích phân theo mẫu được tính trước một lần (hàm \text
   xmin=0,xmax=2,ymin=0,ymax=1800,grid=major,grid style={gray!25},
   legend pos=south east,legend style={font=\scriptsize},tick label style={font=\scriptsize}]
   \addplot[gray,dashed,thick] table[x=t,y=sp]{data/sim_1500.dat};
-  \addlegendentry{Tốc độ đặt sau ramp $r$}
+  \addlegendentry{Setpoint sau ramp $r$}
   \addplot[hustred,very thick] table[x=t,y=w]{data/sim_1500.dat};
-  \addlegendentry{PID + bù thuận ($K_{ff}=0{,}0859$)}
+  \addlegendentry{PID + feed-forward ($K_{ff}=0{,}0859$)}
   \addplot[blk,thick] table[x=t,y=w]{data/sim_1500_noff.dat};
   \addlegendentry{Chỉ PID ($K_{ff}=0$)}
 \end{axis}
@@ -249,7 +249,7 @@ Hệ số tích phân theo mẫu được tính trước một lần (hàm \text
 \label{fig:sim}
 \end{figure}
 
-Kết quả mô phỏng: khi có bù thuận, tốc độ đạt 95\,\% giá trị đặt sau khoảng \SI{0.31}{\second} (độ vọt lố $\approx13\,\%$ do khâu I tích lũy trong giai đoạn ramp); khi bỏ bù thuận, hệ thống đáp ứng chậm hơn rõ rệt ($\approx\SI{1.4}{\second}$) vì toàn bộ tín hiệu điều khiển phải do khâu I tích lũy dần. Mô phỏng khẳng định vai trò chủ đạo của $K_{ff}$ trong cấu trúc điều khiển đã chọn. Đáp ứng thực tế được trình bày ở mục~\ref{sec:chaythu}.
+Kết quả mô phỏng: khi có feed-forward, tốc độ đạt 95\,\% giá trị đặt sau khoảng \SI{0.31}{\second} (độ vọt lố $\approx13\,\%$ do khâu I tích lũy trong giai đoạn ramp); khi bỏ feed-forward, hệ thống đáp ứng chậm hơn rõ rệt ($\approx\SI{1.4}{\second}$) vì toàn bộ tín hiệu điều khiển phải do khâu I tích lũy dần. Mô phỏng khẳng định vai trò chủ đạo của $K_{ff}$ trong cấu trúc điều khiển đã chọn. Đáp ứng thực tế được trình bày ở mục~\ref{sec:chaythu}.
 
 \section{Hướng dẫn sử dụng}
 \label{sec:huongdan}
@@ -273,7 +273,7 @@ Sau khi cấp nguồn, hệ thống khởi động ở trạng thái \textbf{STO
 \subsection{Vận hành}
 Nhấn ngắn \textbf{RUN}: màn hình hiện ``RUNNING'' màu xanh lá, LED RUN sáng.
 \begin{itemize}
-  \item \textbf{Chế độ chiết áp:} vị trí giữa (có vùng chết $\pm15$ mức ADC) ứng với \SI{0}{rpm}; xoay về một phía để quay thuận, phía kia để quay nghịch; hết hành trình ứng với $\pm\SI{2700}{rpm}$.
+  \item \textbf{Chế độ potentiometer:} vị trí giữa (có vùng chết $\pm15$ mức ADC) ứng với \SI{0}{rpm}; xoay về một phía để quay thuận, phía kia để quay nghịch; hết hành trình ứng với $\pm\SI{2700}{rpm}$.
   \item \textbf{Chế độ UART:} gửi lệnh theo giao thức ở Bảng~\ref{tab:uartproto}.
 \end{itemize}
 Nhấn \textbf{STOP} bất kỳ lúc nào để dừng động cơ: tầng công suất chuyển sang chế độ ngủ, PID được reset.
@@ -311,7 +311,7 @@ for cmd in (100, 200, -200, 0):
   \node[anchor=west,font=\ttfamily\Huge,text=white] at (0.2,3.9) {  1494};
   \node[anchor=west,font=\ttfamily\small,text=white] at (0.2,2.75) {Target =   1500};
   \node[anchor=west,font=\ttfamily\Large\bfseries,text=green] at (0.2,1.3) {RUNNING};
-  \foreach \y/\t in {6.0/Chế độ đang dùng,3.9/Tốc độ đo (rpm),2.75/Tốc độ đặt (rpm),1.3/Trạng thái}
+  \foreach \y/\t in {6.0/Chế độ đang dùng,3.9/Tốc độ đo (rpm),2.75/Setpoint (rpm),1.3/Trạng thái}
      \draw[<-,thick,gray] (8.1,\y) -- (9,\y) node[right,text=black,font=\small]{\t};
 \end{tikzpicture}
 \caption{Bố cục màn hình TFT (minh họa)}
@@ -334,7 +334,7 @@ Mọi thông số nằm trong \texttt{config.h}. Khi đổi động cơ/encoder,
 \midrule
 1 & Cấp nguồn & Màn hình hiện STOP, LED STOP sáng & \bosung{}\\
 2 & Giữ RUN 2\,s, nhấn ngắn, giữ 2\,s & Đổi và xác nhận chế độ & \bosung{}\\
-3 & Chế độ chiết áp, xoay từ giữa sang hai phía & Quay thuận/nghịch, tốc độ tăng dần & \bosung{}\\
+3 & Chế độ potentiometer, xoay từ giữa sang hai phía & Quay thuận/nghịch, tốc độ tăng dần & \bosung{}\\
 4 & Đặt \SI{1500}{rpm}, quan sát xác lập & Sai lệch $\le\pm\SI{15}{rpm}$ (1 mức lượng tử) & \bosung{}\\
 5 & Hãm trục bằng tay khi đang chạy & Tốc độ giảm rồi hồi phục, PWM tăng & \bosung{}\\
 6 & Chế độ UART: gửi 255, -255, 0 & Đạt $\pm\SI{2700}{rpm}$ và dừng & \bosung{}\\

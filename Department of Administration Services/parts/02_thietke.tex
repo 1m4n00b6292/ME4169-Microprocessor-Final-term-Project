@@ -353,23 +353,23 @@ Trước khi gửi đi gia công, bộ tệp Gerber được mở lại bằng t
 Sau khi nhận bo mạch trần, linh kiện được hàn thủ công tại chỗ. Do phần lớn linh kiện là loại dán bề mặt (SMD) với bước chân nhỏ, phương pháp chính là quét kem hàn lên pad rồi dùng khí nóng để nung chảy (hot-air reflow); mỏ hàn chỉ dùng cho linh kiện xuyên lỗ và sửa mối hàn. Các dụng cụ được sử dụng được liệt kê ở Bảng~\ref{tab:solder_equipment} và Hình~\ref{fig:solder_equipment}.
 
 \begin{table}[H]
-\centering
+\centering\small
 \caption{Dụng cụ hàn và lắp ráp linh kiện}
 \label{tab:solder_equipment}
-\begin{tabularx}{\linewidth}{|l|X|}
-\hline
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
 \textbf{Dụng cụ} & \textbf{Công dụng} \\
-\hline
-Kem hàn Relife RL-403S & Kem hàn dạng ống tiêm \SI{10}{cc}, nhiệt độ nóng chảy \SI{183}{\celsius}; được bơm trực tiếp lên từng pad SMD trước khi đặt linh kiện. \\
-\hline
+\midrule
+Kem hàn Relife RL-403S & Kem hàn dạng ống tiêm 10\,cc, nhiệt độ nóng chảy \SI{183}{\celsius}; được bơm trực tiếp lên từng pad SMD trước khi đặt linh kiện. \\
+\addlinespace
 Súng bơm kem hàn Relife RL-062A & Gắn với ống kem hàn RL-403S, giúp định lượng và đưa kem hàn lên pad chính xác, đều tay. \\
-\hline
+\addlinespace
 Trạm khò hàn AIFEN 868D & Thổi khí nóng để nung chảy kem hàn (reflow) cho các linh kiện SMD như IC, điện trở, tụ điện; đồng thời dùng để tháo linh kiện khi cần sửa. \\
-\hline
+\addlinespace
 Trạm hàn SUNSHINE S3 & Mỏ hàn dùng để hàn linh kiện xuyên lỗ (header, domino, đầu nối), sửa mối hàn thiếu thiếc hoặc bị dính chân (bridge). \\
-\hline
+\addlinespace
 Nhíp Relife SA-11 & Gắp, đặt và căn chỉnh linh kiện SMD lên vị trí trước và trong khi khò. \\
-\hline
+\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -382,9 +382,18 @@ Quy trình hàn được thực hiện theo thứ tự: (1) bơm kem hàn lên c
 \label{fig:solder_equipment}
 \end{figure}
 
+Sau khi hàn xong linh kiện, bo mạch được kiểm tra ngắn mạch và hở mạch bằng đồng hồ vạn năng OWON D35T trước khi cấp nguồn. Dựa trên các điểm đo (test point) đã bố trí sẵn trên mạch, nhóm kiểm tra hai nội dung: (1) các chân linh kiện đã ăn thiếc và thông mạch tới đúng đường dây theo sơ đồ nguyên lý (không hở mạch); (2) các chân, các đường dây kề nhau không bị dính thiếc và chập vào nhau, đặc biệt giữa các đường nguồn (+12V, +5V, +3.3V) với GND (không ngắn mạch).
+
+Sau đó, nhóm tiến hành lắp ráp hoàn thiện:
+\begin{itemize}
+  \item \textbf{Màn hình}: cắm vào header J2 và cố định lên bo mạch bằng các cọc đồng M3 dài \SI{10}{\milli\metre}.
+  \item \textbf{Động cơ}: dây động cơ nguyên bản dùng cổng kết nối có bước chân \SI{1.27}{\milli\metre}, không tương thích với đầu nối trên bo. Nhóm đã cắt bỏ đầu nối cũ và tự bấm cos để cắm được vào cổng XH bước chân \SI{2.54}{\milli\metre} trên mạch.
+\end{itemize}
+Bo mạch sau khi lắp ráp hoàn chỉnh được thể hiện ở Hình~\ref{fig:fullassem}.
+
 \begin{figure}[H]
 \centering
-\hinh[0.7\linewidth]{figures/pcb_thucte.jpg}{Ảnh chụp bo mạch thực tế sau khi hàn linh kiện}
-\caption{Bo mạch \proj{} sau khi lắp ráp}
-\label{fig:pcbthucte}
+\hinh[0.8\linewidth]{figures/fullassem.png}{Ảnh hệ thống sau khi lắp ráp hoàn chỉnh}
+\caption{Hệ thống \proj{} sau khi lắp ráp hoàn chỉnh}
+\label{fig:fullassem}
 \end{figure}

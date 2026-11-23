@@ -1,7 +1,7 @@
-PWD c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services
+PWD c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services
 INPUT C:\Users\Hi\AppData\Local\MiKTeX\miktex\data\le\xetex\xelatex.fmt
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\main.tex
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.log
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\main.tex
+OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.log
 INPUT C:\Program Files\MiKTeX\tex\latex\extsizes\extreport.cls
 INPUT C:\Program Files\MiKTeX\tex\latex\extsizes\extreport.cls
 INPUT C:\Program Files\MiKTeX\tex\latex\base\size12.clo
@@ -487,22 +487,13 @@ INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstmisc.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstmisc.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstmisc.sty
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00_loinoidau.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00_loinoidau.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00_loinoidau.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00b_thuatngu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00b_thuatngu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00b_thuatngu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\01_gioithieu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\01_gioithieu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\01_gioithieu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\02_thietke.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\02_thietke.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\02_thietke.aux
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.aux
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.aux
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.aux
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.aux
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts\03_firmware.aux
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts\03_firmware.aux
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts\03_firmware.aux
+OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.aux
 INPUT C:\Program Files\MiKTeX\tex\latex\caption\ltcaption.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\caption\ltcaption.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\pdflscape\pdflscape.sty
@@ -512,158 +503,50 @@ INPUT C:\Program Files\MiKTeX\tex\latex\pdflscape\pdflscape-nometadata.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\graphics\lscape.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\graphics\lscape.sty
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\zapfding\pzdr.tfm
-INPUT .\parts\00_loinoidau.tex
-INPUT .\parts\00_loinoidau.tex
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00_loinoidau.aux
-INPUT .\parts\00_loinoidau.tex
-INPUT .\parts\00_loinoidau.tex
-INPUT parts\00_loinoidau.tex
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.xdv
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmmi12.tfm
+INPUT .\parts\03_firmware.tex
+INPUT .\parts\03_firmware.tex
+OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts\03_firmware.aux
+INPUT .\parts\03_firmware.tex
+INPUT .\parts\03_firmware.tex
+INPUT parts\03_firmware.tex
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmmi8.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmmi6.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmsy8.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmsy6.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmex10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\cmextra\cmex8.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\cmextra\cmex7.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\cmextra\cmex7.tfm
 INPUT C:\Program Files\MiKTeX\tex\latex\amsfonts\umsa.fd
 INPUT C:\Program Files\MiKTeX\tex\latex\amsfonts\umsa.fd
 INPUT C:\Program Files\MiKTeX\tex\latex\amsfonts\umsa.fd
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam7.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam5.tfm
 INPUT C:\Program Files\MiKTeX\tex\latex\amsfonts\umsb.fd
 INPUT C:\Program Files\MiKTeX\tex\latex\amsfonts\umsb.fd
 INPUT C:\Program Files\MiKTeX\tex\latex\amsfonts\umsb.fd
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm7.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmr12.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm5.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmr8.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmr6.tfm
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.toc
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.toc
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.toc
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.toc
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.lof
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.lof
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.lof
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.lof
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.lot
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.lot
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.lot
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.lot
-INPUT .\parts\00b_thuatngu.tex
-INPUT .\parts\00b_thuatngu.tex
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00b_thuatngu.aux
-INPUT .\parts\00b_thuatngu.tex
-INPUT .\parts\00b_thuatngu.tex
-INPUT parts\00b_thuatngu.tex
+OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.xdv
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmmi10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmex10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmr10.tfm
-INPUT .\figures\ME4169_DEBAI.pdf
-INPUT .\figures\ME4169_DEBAI.pdf
-INPUT .\figures\ME4169_DEBAI.pdf
-INPUT .\parts\01_gioithieu.tex
-INPUT .\parts\01_gioithieu.tex
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\01_gioithieu.aux
-INPUT .\parts\01_gioithieu.tex
-INPUT .\parts\01_gioithieu.tex
-INPUT parts\01_gioithieu.tex
-INPUT .\figures\SODOKHOIHARDWARE.png
-INPUT .\figures\SODOKHOIHARDWARE.png
-INPUT .\figures\SODOKHOIHARDWARE.png
-INPUT .\figures\3D_Front.png
-INPUT .\figures\3D_Front.png
-INPUT .\figures\3D_Back.png
-INPUT .\figures\3D_Back.png
-INPUT .\parts\02_thietke.tex
-INPUT .\parts\02_thietke.tex
-OUTPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\02_thietke.aux
-INPUT .\parts\02_thietke.tex
-INPUT .\parts\02_thietke.tex
-INPUT parts\02_thietke.tex
-INPUT .\figures\ATmega88PA_Front.jpg
-INPUT .\figures\ATmega88PA_Front.jpg
-INPUT .\figures\ATmega88PA_Back.jpg
-INPUT .\figures\ATmega88PA_Back.jpg
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\cmextra\cmex7.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam5.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm5.tfm
-INPUT .\figures\DRV8220DSG_Front.jpg
-INPUT .\figures\DRV8220DSG_Front.jpg
-INPUT .\figures\DRV8220DSG_Back.jpg
-INPUT .\figures\DRV8220DSG_Back.jpg
-INPUT .\figures\LMR51420.jpg
-INPUT .\figures\LMR51420.jpg
-INPUT .\figures\AP2112K.jpg
-INPUT .\figures\AP2112K.jpg
-INPUT .\figures\CSD25404Q3_Front.jpg
-INPUT .\figures\CSD25404Q3_Front.jpg
-INPUT .\figures\CSD25404Q3_Back.jpg
-INPUT .\figures\CSD25404Q3_Back.jpg
-INPUT .\figures\TXB0106_Front.jpg
-INPUT .\figures\TXB0106_Front.jpg
-INPUT .\figures\TXB0106_Back.jpg
-INPUT .\figures\TXB0106_Back.jpg
-INPUT .\sch\SCH_PIC.png
-INPUT .\sch\SCH_PIC.png
-INPUT .\sch\SCH_PIC.png
-INPUT .\figures\Reverse_polarity.png
-INPUT .\figures\Reverse_polarity.png
-INPUT .\figures\Reverse_polarity.png
-INPUT .\figures\Power.png
-INPUT .\figures\Power.png
-INPUT .\figures\Power.png
-INPUT .\figures\AVCC.png
-INPUT .\figures\AVCC.png
-INPUT .\figures\AVCC.png
-INPUT .\figures\Button.png
-INPUT .\figures\Button.png
-INPUT .\figures\Button.png
-INPUT .\figures\LEDs.png
-INPUT .\figures\LEDs.png
-INPUT .\figures\LEDs.png
-INPUT .\figures\Power_Layout.png
-INPUT .\figures\Power_Layout.png
-INPUT .\figures\Power_Layout.png
-INPUT .\figures\Power_3D.png
-INPUT .\figures\Power_3D.png
-INPUT .\figures\Power_3D.png
-INPUT .\figures\Motor_Driver_Layout.png
-INPUT .\figures\Motor_Driver_Layout.png
-INPUT .\figures\Motor_Driver_3D.png
-INPUT .\figures\Motor_Driver_3D.png
-INPUT .\figures\MCU_Layout.png
-INPUT .\figures\MCU_Layout.png
-INPUT .\figures\MCU_3D.png
-INPUT .\figures\MCU_3D.png
-INPUT .\figures\UI_Layout.png
-INPUT .\figures\UI_Layout.png
-INPUT .\figures\UI_3D.png
-INPUT .\figures\UI_3D.png
-INPUT .\figures\Layout_Front.png
-INPUT .\figures\Layout_Front.png
-INPUT .\figures\Layout_Back.png
-INPUT .\figures\Layout_Back.png
-INPUT .\figures\Gerber_Viewer.png
-INPUT .\figures\Gerber_Viewer.png
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\main.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00_loinoidau.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00_loinoidau.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00_loinoidau.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00b_thuatngu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00b_thuatngu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\00b_thuatngu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\01_gioithieu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\01_gioithieu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\01_gioithieu.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\02_thietke.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\02_thietke.aux
-INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Depatment of Administration Services\build\parts\02_thietke.aux
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmmi12.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmex10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmr12.tfm
+INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\listings\lstlang1.sty
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.aux
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts\03_firmware.aux
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts\03_firmware.aux
+INPUT c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts\03_firmware.aux
