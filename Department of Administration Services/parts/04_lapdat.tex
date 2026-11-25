@@ -36,14 +36,14 @@ TP7 & OE (TXB0106) & \SI{3.34}{\volt} & \bosung{} & --\\
 
 \section{Đo tín hiệu bằng máy hiện sóng}
 \label{sec:oscillo}
-Các phép đo được thực hiện bằng máy hiện sóng \bosung{hãng, model, băng thông} với que đo $\times10$, mass que đo nối vào lỗ bắt vít (GND) gần điểm đo nhất.
+Các phép đo được thực hiện bằng máy hiện sóng Rigol DHO804 (1.2GSa/s, 12bit) với que đo $\times10$, mass que đo nối vào lỗ bắt vít (GND) gần điểm đo nhất.
 
 \subsection{Tín hiệu PWM điều khiển cầu H}
 Đo tại chân IN1 (PD5) và IN2 (PD6). Kết quả kỳ vọng: tần số \SI{1953}{\hertz} (chu kỳ \SI{512}{\micro\second}); một chân ở mức cao cố định, chân còn lại băm xung với độ rộng mức thấp tỉ lệ với tốc độ (slow decay); khi đảo chiều quay, vai trò hai chân đổi cho nhau.
 
 \begin{figure}[H]
 \centering
-\hinh[0.8\linewidth]{figures/osc_pwm.png}{Ảnh máy hiện sóng: IN1 (CH1) và IN2 (CH2), đo tần số và độ rộng xung}
+\hinh[0.8\linewidth]{figures/osc_pwm.jpg}{Ảnh máy hiện sóng: IN1 (CH1) và IN2 (CH2), đo tần số và độ rộng xung}
 \caption{Tín hiệu PWM tại IN1/IN2 của DRV8220}
 \label{fig:osc_pwm}
 \end{figure}
@@ -70,7 +70,7 @@ Các phép đo được thực hiện bằng máy hiện sóng \bosung{hãng, mo
 
 \begin{figure}[H]
 \centering
-\hinh[0.8\linewidth]{figures/osc_encoder.png}{Ảnh máy hiện sóng: ENC\_A (TP4) và ENC\_B (TP5) khi động cơ quay ổn định; ghi tần số kênh A}
+\hinh[0.8\linewidth]{figures/osc_encoder.jpg}{Ảnh máy hiện sóng: ENC\_A (TP4) và ENC\_B (TP5) khi động cơ quay ổn định; ghi tần số kênh A}
 \caption{Tín hiệu encoder đo thực tế}
 \label{fig:osc_enc}
 \end{figure}
@@ -160,6 +160,113 @@ Bảng~\ref{tab:encoder} cho thấy nhược điểm của phương pháp M: ở
 \section{Tính toán vòng điều khiển PID}
 \label{sec:pid}
 
+\subsection{Mô hình hoá đối tượng điều khiển}
+\label{subsec:plant}
+Đối tượng điều khiển gồm ba thành phần: \textbf{động cơ DC chổi than} (cơ cấu chấp hành), \textbf{encoder} (tín hiệu phản hồi) và \textbf{xung PWM} (tín hiệu điều khiển).
+
+\paragraph{Phương trình phần điện.} Theo định luật Kirchhoff cho mạch phần ứng:
+\begin{equation}
+  L\frac{di}{dt} + Ri = V - K_e\,\omega,
+\end{equation}
+trong đó $L$, $R$ là điện cảm và điện trở phần ứng, $i$ là dòng phần ứng, $V$ là điện áp đặt vào, $K_e$ là hệ số sức phản điện động, $\omega$ là tốc độ góc của trục. Với động cơ công suất nhỏ, hằng số thời gian điện $L/R$ rất nhỏ so với hằng số thời gian cơ nên bỏ qua thành phần cảm kháng ($L\,di/dt\approx0$):
+\begin{equation}
+  V = Ri + K_e\,\omega.
+  \label{eq:pid_elec}
+\end{equation}
+
+\paragraph{Phương trình phần cơ.} Theo định luật II Newton cho chuyển động quay, với mômen điện từ $T=K_t\,i$:
+\begin{equation}
+  J\frac{d\omega}{dt} + b\,\omega = K_t\,i,
+  \label{eq:pid_mech}
+\end{equation}
+với $J$ là mômen quán tính của rôto và tải, $b$ là hệ số ma sát nhớt, $K_t$ là hệ số mômen.
+
+\paragraph{Hàm truyền.} Từ \eqref{eq:pid_elec}, $i=(V-K_e\omega)/R$. Thay vào \eqref{eq:pid_mech}:
+\begin{equation}
+  J\dot{\omega} + \Big(b + \frac{K_tK_e}{R}\Big)\omega = \frac{K_t}{R}\,V.
+\end{equation}
+Biến đổi Laplace với điều kiện đầu bằng 0, chia cả tử và mẫu cho $J$:
+\begin{equation}
+  \frac{\Omega(s)}{V(s)} = \frac{K_t/R}{Js + b + K_tK_e/R}
+  = \frac{K_t/(RJ)}{s + \dfrac{b}{J} + \dfrac{K_tK_e}{RJ}}.
+\end{equation}
+Đặt $\dfrac{1}{T}=\dfrac{K_tK_e}{RJ}+\dfrac{b}{J}$ và $K=\dfrac{K_tT}{RJ}=\dfrac{K_t}{K_tK_e+bR}$, động cơ là một khâu quán tính bậc nhất:
+\begin{equation}
+  G(s)=\frac{\Omega(s)}{V(s)}=\frac{K}{Ts+1},
+  \label{eq:pid_plant}
+\end{equation}
+với $K$ là hệ số khuếch đại tĩnh và $T$ là hằng số thời gian cơ.
+
+\paragraph{Quan hệ PWM -- tốc độ.} PWM 8 bit với độ rộng xung $n\in[0,255]$ tạo điện áp trung bình $V=V_{ref}\,n/255$, với $V_{ref}=\SI{12}{\volt}$. Ở chế độ xác lập ($s=0$), $\Omega=KV$, do đó:
+\begin{equation}
+  \omega = \frac{K\,V_{ref}}{255}\,n = H\cdot n,\qquad H=\frac{K\,V_{ref}}{255}.
+  \label{eq:pid_H}
+\end{equation}
+
+\subsection{Tính hệ số truyền thẳng $K_{ff}$}
+\label{subsec:kff}
+Hệ số truyền thẳng là nghịch đảo của $H$: muốn đạt tốc độ đặt $\omega_{ref}$ ở xác lập thì cần độ rộng xung
+\begin{equation}
+  n_{ff}=K_{ff}\,\omega_{ref},\qquad K_{ff}=\frac{1}{H}=\frac{255}{K\,V_{ref}}.
+\end{equation}
+Do chưa đo được trực tiếp $K_t$, $K_e$, $R$, $J$, $b$, để đơn giản bài toán, $H$ được xác định từ tốc độ không tải $\omega_{nl}$ khi chạy ở độ rộng xung tối đa ($n=255$):
+\begin{equation}
+  \omega_{nl}=255\,H\ \Rightarrow\ K_{ff}=\frac{255}{\omega_{nl}}.
+\end{equation}
+Theo catalogue động cơ DC 370, tốc độ không tải tại \SI{12}{\volt} vào khoảng $\omega_{nl}\approx\SI{3000}{rpm}$ (giá trị ước lượng), suy ra:
+\begin{equation}
+  K_{ff}=\frac{255}{3000}\approx0{,}085\ \text{duty/rpm},\qquad H=\frac{1}{K_{ff}}\approx\SI{11.8}{rpm}/\text{duty}.
+\end{equation}
+Giá trị này chỉ gần đúng: khi có tải, ma sát khô và vùng chết ở PWM thấp, tốc độ thực tế thấp hơn mô hình tuyến tính; phần sai lệch còn lại do khâu PID bù.
+
+\subsection{Tính toán $K_p$, $K_i$}
+\label{subsec:kpki_calc}
+Quy đổi theo độ rộng xung, đối tượng \eqref{eq:pid_plant} trở thành
+\begin{equation}
+  G_n(s)=\frac{\omega(s)}{n(s)}=\frac{H}{Ts+1},\qquad H=\frac{1}{K_{ff}}.
+\end{equation}
+Bộ điều khiển PI viết dưới dạng $C(s)=K_p\Big(1+\dfrac{1}{T_i s}\Big)$ với $K_i=K_p/T_i$. Chọn thời gian tích phân bằng hằng số thời gian của động cơ, $T_i=T$, để \emph{điểm không của PI triệt tiêu cực của động cơ}. Hàm truyền hở khi đó là
+\begin{equation}
+  L(s)=C(s)\,G_n(s)=K_p\,\frac{Ts+1}{Ts}\cdot\frac{H}{Ts+1}=\frac{K_pH}{Ts},
+\end{equation}
+và hàm truyền kín có dạng quán tính bậc nhất:
+\begin{equation}
+  \frac{\omega(s)}{\omega_{ref}(s)}=\frac{L(s)}{1+L(s)}=\frac{1}{\tau_{cl}s+1},\qquad
+  \tau_{cl}=\frac{T}{K_pH}=\frac{T\,K_{ff}}{K_p}.
+\end{equation}
+Chọn trước hằng số thời gian vòng kín mong muốn $\tau_{cl}$, ta có:
+\begin{equation}
+  \boxed{\;K_p=\frac{K_{ff}\,T}{\tau_{cl}},\qquad K_i=\frac{K_p}{T}=\frac{K_{ff}}{\tau_{cl}}\;}
+  \label{eq:kpki}
+\end{equation}
+Nhận xét: $K_i$ chỉ phụ thuộc $K_{ff}$ và $\tau_{cl}$, không phụ thuộc $T$; chỉ $K_p$ cần biết hằng số thời gian cơ của động cơ.
+
+Với $K_{ff}=0{,}085$, hằng số thời gian cơ \emph{giả định} $T=\SI{0.05}{\second}$ (ước lượng cho động cơ 370 cỡ nhỏ, chưa đo) và chọn $\tau_{cl}=\SI{0.1}{\second}$ (vòng kín nhanh gấp đôi động cơ hở):
+\begin{equation}
+  K_p=\frac{0{,}085\times0{,}05}{0{,}1}\approx0{,}043\ \text{duty/rpm},\qquad
+  K_i=\frac{0{,}085}{0{,}1}=0{,}85\ \text{duty/(rpm}\cdot\text{s)}.
+\end{equation}
+Ở dạng rời rạc với $T_s=\SI{50}{\milli\second}$, mỗi chu kỳ khâu tích phân cộng thêm $K_iT_s\,e=0{,}0425\,e$. Khâu vi phân không cần thiết với đối tượng bậc nhất nên chọn $K_d=0$.
+
+\begin{table}[H]
+\centering\small
+\caption{Hệ số $K_p$, $K_i$ tính toán theo phương pháp triệt tiêu cực -- không}
+\label{tab:kpki_calc}
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Đại lượng} & \textbf{Công thức} & \textbf{Giá trị}\\
+\midrule
+$K_{ff}$ & $255/\omega_{nl}$ & 0,085 duty/rpm\\
+$T$ (giả định) & -- & \SI{0.05}{\second}\\
+$\tau_{cl}$ (chọn) & -- & \SI{0.1}{\second}\\
+$K_p$ & $K_{ff}T/\tau_{cl}$ & 0,043 duty/rpm\\
+$K_i$ & $K_{ff}/\tau_{cl}$ & 0,85 duty/(rpm$\cdot$s)\\
+$K_d$ & -- & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+Đây là các giá trị khởi đầu cho quá trình tinh chỉnh ở mục~\ref{subsec:kpki_tune}.
+
 \subsection{Cấu trúc bộ điều khiển}
 Bộ điều khiển vận tốc gồm khâu PID kết hợp feed-forward. Ở dạng liên tục:
 \begin{equation}
@@ -205,7 +312,7 @@ Hệ số tích phân theo mẫu được tính trước một lần (hàm \text
 \end{equation}
 
 \subsection{Ý nghĩa và cách chọn các hệ số}
-\paragraph{Feed-forward $K_{ff}$.} Ở trạng thái xác lập, tốc độ động cơ DC gần như tỉ lệ với điện áp trung bình, tức tỉ lệ với độ rộng xung. Nếu ở 100\,\% PWM ($u=255$) động cơ quay không tải ở $n_0$, thì $K_{ff}\approx255/n_0$. Với $K_{ff}=0{,}0859$, ta có $n_0\approx\SI{2970}{rpm}$ -- được xác định bằng thực nghiệm ở chế độ open-loop. Tại setpoint tối đa \SI{2700}{rpm}, riêng khâu feed-forward đã cấp $u_{ff}=0{,}0859\times2700\approx232$, còn lại khoảng 23 đơn vị (9\,\%) dự trữ cho PID bù tải. Nhờ feed-forward, khâu PID chỉ phải xử lý \emph{phần sai lệch} do tải và phi tuyến, nên có thể dùng $K_p$ nhỏ, tránh dao động do nhiễu lượng tử.
+\paragraph{Feed-forward $K_{ff}$.} Ở trạng thái xác lập, tốc độ động cơ DC gần như tỉ lệ với điện áp trung bình, tức tỉ lệ với độ rộng xung. Như đã tính ở mục~\ref{subsec:kff}, $K_{ff}=255/\omega_{nl}\approx0{,}085$ với $\omega_{nl}\approx\SI{3000}{rpm}$ lấy từ catalogue động cơ 370. Sau khi làm tròn Q8, giá trị thực trong firmware là $0{,}0859$, tương ứng $\omega_{nl}\approx\SI{2970}{rpm}$ (sai khác khoảng 1\,\%). Tại setpoint tối đa \SI{2700}{rpm}, riêng khâu feed-forward đã cấp $u_{ff}=0{,}0859\times2700\approx232$, còn lại khoảng 23 đơn vị (9\,\%) dự trữ cho PID bù tải. Nhờ feed-forward, khâu PID chỉ phải xử lý \emph{phần sai lệch} do tải và phi tuyến, nên có thể dùng $K_p$ nhỏ, tránh dao động do nhiễu lượng tử.
 
 \paragraph{Khâu tỉ lệ $K_p$.} Với sai số bằng đúng một mức lượng tử (\SI{15}{rpm}), khâu P chỉ đóng góp $0{,}03125\times15\approx0{,}47$ đơn vị duty -- nhỏ hơn 1 bước PWM, nên nhiễu đo không làm PWM ``rung''. Khi sai số lớn (ví dụ \SI{300}{rpm} khi có tải đột ngột), khâu P cấp $\approx9{,}4$ đơn vị.
 
@@ -217,7 +324,9 @@ Hệ số tích phân theo mẫu được tính trước một lần (hàm \text
 
 \paragraph{Setpoint ramp.} Setpoint được tăng tối đa $6000\times0{,}05=300$ rpm mỗi chu kỳ, tức đi từ 0 tới \SI{2700}{rpm} trong $\approx\SI{0.45}{\second}$, giảm dòng khởi động và giật cơ khí.
 
-\subsection{Quy trình tinh chỉnh}
+\subsection{Tinh chỉnh $K_p$, $K_i$ thực nghiệm}
+\label{subsec:kpki_tune}
+Các hệ số ở mục~\ref{subsec:kpki_calc} dựa trên $\omega_{nl}$ lấy từ catalogue và $T$ giả định, nên được dùng làm điểm khởi đầu rồi tinh chỉnh trên động cơ thực theo quy trình:
 \begin{enumerate}
   \item Đặt \texttt{APP\_OPEN\_LOOP = 1}, tăng dần PWM để xác nhận chiều quay, chiều đếm encoder (\texttt{MOTOR\_INVERT}, \texttt{ENC\_INVERT}) và đo tốc độ không tải $n_0$ tại $u=255$.
   \item Đóng vòng, đặt $K_p=K_i=K_d=0$, chọn $K_{ff}=255/n_0$: tốc độ đo phải gần với setpoint (sai số vài phần trăm).
@@ -225,8 +334,30 @@ Hệ số tích phân theo mẫu được tính trước một lần (hàm \text
   \item Tăng $K_p$ để cải thiện đáp ứng khi tải thay đổi, dừng khi giá trị hiển thị bắt đầu dao động quanh setpoint.
 \end{enumerate}
 
+Bộ hệ số sau tinh chỉnh ($K_p=0{,}03$, $K_i=0{,}2$) là giá trị đang dùng trong \texttt{config.h} (Bảng~\ref{tab:gains}). So với giá trị tính toán, $K_i$ giảm khoảng 4 lần, tức hằng số thời gian vòng kín tăng từ \SI{0.1}{\second} lên $\approx\SI{0.425}{\second}$. Nguyên nhân: với $\tau_{cl}=\SI{0.1}{\second}$, chu kỳ lấy mẫu $T_s=\SI{50}{\milli\second}$ chỉ nhỏ hơn 2 lần, nên giả thiết thiết kế liên tục không còn đúng; đồng thời nhiễu lượng tử \SI{15}{rpm} của encoder bị khuếch đại, gây dao động quanh setpoint. Giảm $K_i$, $K_p$ giúp tốc độ ổn định hơn, còn đáp ứng nhanh chủ yếu nhờ khâu $K_{ff}$. Tỉ số $K_p/K_i=\SI{0.15}{\second}$ của bộ hệ số tinh chỉnh tương đương với giả thiết $T=\SI{0.15}{\second}$ dùng trong phần mô phỏng.
+
+Nếu đo được hằng số thời gian thực $T$ (thời gian tốc độ đạt 63,2\,\% giá trị xác lập khi cấp một bước PWM ở chế độ open-loop), có thể tính lại ngay $K_p$ theo \eqref{eq:kpki} với cùng $\tau_{cl}$, giữ nguyên $K_i$.
+
+\begin{table}[H]
+\centering\small
+\caption{So sánh hệ số tính toán và hệ số sau tinh chỉnh}
+\label{tab:kpki_tune}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+\textbf{Hệ số} & \textbf{Tính toán} & \textbf{Sau tinh chỉnh} & \textbf{Ghi chú}\\
+\midrule
+$K_{ff}$ & 0,085 & 0,085 & giữ nguyên\\
+$K_p$ & 0,043 & 0,03 & giảm $\approx30\,\%$\\
+$K_i$ & 0,85 & 0,2 & giảm $\approx4$ lần\\
+$K_d$ & 0 & 0 & \\
+$T=K_p/K_i$ & \SI{0.05}{\second} (giả định) & \SI{0.15}{\second} (tương đương) & \\
+$\tau_{cl}=K_{ff}/K_i$ & \SI{0.1}{\second} & \SI{0.425}{\second} & vòng kín chậm hơn\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Mô phỏng đáp ứng bước}
-Để minh họa tác dụng của các khâu, nhóm mô phỏng vòng điều khiển với thuật toán \emph{giống hệt} \texttt{motion.c} (số học nguyên Q8/Q16, lượng tử \SI{15}{rpm}, chu kỳ \SI{50}{\milli\second}, ramp 6000 rpm/s) và mô hình động cơ quán tính bậc nhất \emph{giả định}:
+Để minh họa tác dụng của các khâu, nhóm mô phỏng vòng điều khiển với thuật toán \emph{giống hệt} \texttt{motion.c} (số học nguyên Q8/Q16, lượng tử \SI{15}{rpm}, chu kỳ \SI{50}{\milli\second}, ramp 6000 rpm/s) và mô hình động cơ quán tính bậc nhất \eqref{eq:pid_plant} quy đổi theo độ rộng xung (hệ số $H$ ở \eqref{eq:pid_H}), với hằng số thời gian \emph{giả định}:
 \begin{equation}
   G(s)=\frac{n(s)}{u(s)}=\frac{K_m}{\tau s+1},\qquad K_m=\frac{1}{K_{ff}}\approx\SI{11.6}{rpm}/\text{duty},\quad \tau=\SI{0.15}{\second}\ (\text{giả định}).
 \end{equation}

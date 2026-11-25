@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.18)  23 NOV 2026 11:23
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.18)  25 NOV 2026 08:53
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -977,7 +977,7 @@ File: bkm-xetex.def 2026-10-17 v1.33 bookmark driver for xetex (HO)
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 ) (C:\Program Files\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.aux (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/03_firmware.aux))
+) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.aux (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/00_loinoidau.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/00b_thuatngu.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/01_gioithieu.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/02_thietke.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/03_firmware.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/04_lapdat.aux))
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 109.
@@ -1115,33 +1115,9 @@ Package pdflscape Info: Auto-detected driver: dvipdfm (xetex) on input line 98.
 Package pgfplots notification 'compat/show suggested version=true': you might benefit from \pgfplotsset{compat=1.18} (current compat level: 1.17).
 
 Package hyperref Info: Link coloring OFF on input line 109.
-\openout2 = `parts/03_firmware.aux'.
+\openout2 = `parts/00_loinoidau.aux'.
 
-(parts/03_firmware.tex
-Chương 1.
-LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
-(Font)              scaled to size 11.39996pt on input line 10.
-
-Underfull \hbox (badness 1242) in paragraph at lines 13--14
-\TU/texgyretermes(0)/m/n/12 (PB3/OC2A) và ENC_B (PD3/OC2B), nên PWM phải được tạo bằng phần mềm
- []
-
-
-Underfull \hbox (badness 1205) in paragraph at lines 53--53
- [][]\TU/texgyretermes(0)/b/n/10.95 HAL
- []
-
-LaTeX Font Info:    Trying to load font information for U+msa on input line 53.
-(C:\Program Files\MiKTeX\tex/latex/amsfonts\umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 53.
- (C:\Program Files\MiKTeX\tex/latex/amsfonts\umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
-(Font)              scaled to size 10.40245pt on input line 53.
- [1
+(parts/00_loinoidau.tex [1
 
 
 
@@ -1154,8 +1130,409 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
 [2]
+LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
+ (C:\Program Files\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
+ (C:\Program Files\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)) [3
 
-LaTeX Warning: Reference `ch:ketluan' on page 3 undefined on input line 101.
+] (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.toc [4
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[5])
+\tf@toc=\write4
+\openout4 = `main.toc'.
+
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[6] (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.lof [7
+
+])
+\tf@lof=\write5
+\openout5 = `main.lof'.
+
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[8] (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.lot
+LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
+(Font)              scaled to size 11.39996pt on input line 25.
+)
+\tf@lot=\write6
+\openout6 = `main.lot'.
+
+ [9
+
+]
+\openout2 = `parts/00b_thuatngu.aux'.
+
+ (parts/00b_thuatngu.tex [10
+
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[11]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[12]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[13])
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[14]
+File: figures/ME4169_DEBAI.pdf Graphic file (type pdf)
+<use figures/ME4169_DEBAI.pdf, page 1>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[15
+
+
+]
+\openout2 = `parts/01_gioithieu.aux'.
+
+ (parts/01_gioithieu.tex
+Chương 1.
+[1
+
+
+
+]
+
+LaTeX Warning: Reference `ch:ketluan' on page 2 undefined on input line 47.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[2]
+File: figures/SODOKHOIHARDWARE.png Graphic file (type bmp)
+<figures/SODOKHOIHARDWARE.png>
+File: figures/3D_Front.png Graphic file (type bmp)
+<figures/3D_Front.png>
+File: figures/3D_Back.png Graphic file (type bmp)
+<figures/3D_Back.png>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[3]
+
+LaTeX Warning: Reference `app:bom' on page 4 undefined on input line 85.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[4]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[5]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[6]
+
+LaTeX Warning: Reference `sec:hanche' on page 7 undefined on input line 250.
+
+)
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[7]
+\openout2 = `parts/02_thietke.aux'.
+
+ (parts/02_thietke.tex
+Chương 2.
+[8
+
+
+
+
+]
+File: figures/ATmega88PA_Front.jpg Graphic file (type bmp)
+<figures/ATmega88PA_Front.jpg>
+File: figures/ATmega88PA_Back.jpg Graphic file (type bmp)
+<figures/ATmega88PA_Back.jpg>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[9]
+File: figures/DRV8220DSG_Front.jpg Graphic file (type bmp)
+<figures/DRV8220DSG_Front.jpg>
+File: figures/DRV8220DSG_Back.jpg Graphic file (type bmp)
+<figures/DRV8220DSG_Back.jpg>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[10]
+File: figures/LMR51420.jpg Graphic file (type bmp)
+<figures/LMR51420.jpg>
+File: figures/AP2112K.jpg Graphic file (type bmp)
+<figures/AP2112K.jpg>
+File: figures/CSD25404Q3_Front.jpg Graphic file (type bmp)
+<figures/CSD25404Q3_Front.jpg>
+File: figures/CSD25404Q3_Back.jpg Graphic file (type bmp)
+<figures/CSD25404Q3_Back.jpg>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[11]
+File: figures/TXB0106_Front.jpg Graphic file (type bmp)
+<figures/TXB0106_Front.jpg>
+File: figures/TXB0106_Back.jpg Graphic file (type bmp)
+<figures/TXB0106_Back.jpg>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[12]
+
+LaTeX Warning: Reference `app:schematic' on page 13 undefined on input line 171.
+
+File: sch/SCH_PIC.png Graphic file (type bmp)
+<sch/SCH_PIC.png>
+File: figures/Reverse_polarity.png Graphic file (type bmp)
+<figures/Reverse_polarity.png>
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[13]
+File: figures/Power.png Graphic file (type bmp)
+<figures/Power.png>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[14]
+File: figures/AVCC.png Graphic file (type bmp)
+<figures/AVCC.png>
+File: figures/Button.png Graphic file (type bmp)
+<figures/Button.png>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[15]
+File: figures/LEDs.png Graphic file (type bmp)
+<figures/LEDs.png>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[16]
+File: figures/Power_Layout.png Graphic file (type bmp)
+<figures/Power_Layout.png>
+File: figures/Power_3D.png Graphic file (type bmp)
+<figures/Power_3D.png>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[17]
+File: figures/Motor_Driver_Layout.png Graphic file (type bmp)
+<figures/Motor_Driver_Layout.png>
+File: figures/Motor_Driver_3D.png Graphic file (type bmp)
+<figures/Motor_Driver_3D.png>
+File: figures/MCU_Layout.png Graphic file (type bmp)
+<figures/MCU_Layout.png>
+File: figures/MCU_3D.png Graphic file (type bmp)
+<figures/MCU_3D.png>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[18]
+File: figures/UI_Layout.png Graphic file (type bmp)
+<figures/UI_Layout.png>
+File: figures/UI_3D.png Graphic file (type bmp)
+<figures/UI_3D.png>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[19]
+File: figures/Layout_Front.png Graphic file (type bmp)
+<figures/Layout_Front.png>
+File: figures/Layout_Back.png Graphic file (type bmp)
+<figures/Layout_Back.png>
+File: figures/Gerber_Viewer.png Graphic file (type bmp)
+<figures/Gerber_Viewer.png>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[20]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[21])
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[22]
+\openout2 = `parts/03_firmware.aux'.
+
+ (parts/03_firmware.tex
+Chương 3.
+
+Underfull \hbox (badness 1242) in paragraph at lines 13--14
+\TU/texgyretermes(0)/m/n/12 (PB3/OC2A) và ENC_B (PD3/OC2B), nên PWM phải được tạo bằng phần mềm
+ []
+
+
+Underfull \hbox (badness 1205) in paragraph at lines 53--53
+ [][]\TU/texgyretermes(0)/b/n/10.95 HAL
+ []
+
+[23
+
+
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[24]
+
+LaTeX Warning: Reference `ch:ketluan' on page 25 undefined on input line 101.
 
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
 (Font)              scaled to size 7.59998pt on input line 118.
@@ -1166,7 +1543,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[3]
+[25]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1174,7 +1551,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[4] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+[26] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 160.
@@ -1196,7 +1573,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[5]
+[27]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1204,7 +1581,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[6]
+[28]
 LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/b/n' will be
 (Font)              scaled to size 11.39996pt on input line 298.
 
@@ -1215,7 +1592,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[7]
+[29]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1223,10 +1600,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[8]
-
-LaTeX Warning: Reference `sec:encoder' on page 9 undefined on input line 373.
-
+[30]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1234,7 +1608,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[9]
+[31]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1242,10 +1616,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[10]
-
-LaTeX Warning: Reference `sec:pid' on page 11 undefined on input line 448.
-
+[32]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1253,7 +1624,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[11]
+[33]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1261,7 +1632,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[12]
+[34]
 Underfull \hbox (badness 3209) in paragraph at lines 508--509
 \TU/texgyretermes(0)/m/n/12 Interrupt \TU/texgyrecursor(0)/m/n/12 USART_RX \TU/texgyretermes(0)/m/n/12 chỉ làm một việc: chép byte vào bộ đệm vòng 32 byte. Hàm
  []
@@ -1273,7 +1644,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[13]
+[35]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1281,7 +1652,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[14]
+[36]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1289,7 +1660,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[15]
+[37]
 Underfull \hbox (badness 10000) in paragraph at lines 607--609
 \TU/texgyrecursor(0)/m/n/12 avrdude -p m88p -c avrisp -P COM10 -b 19200 -U
  []
@@ -1306,11 +1677,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[16]
-
-LaTeX Warning: Reference `ch:lapdat' on page 17 undefined on input line 623.
-
-)
+[38])
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 13.59999pt, for example:
@@ -1318,7 +1685,206 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-[17] (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.aux (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/03_firmware.aux))
+[39]
+\openout2 = `parts/04_lapdat.aux'.
+
+ (parts/04_lapdat.tex
+Chương 4.
+[40
+
+
+
+
+]
+File: figures/osc_encoder.jpg Graphic file (type bmp)
+<figures/osc_encoder.jpg>
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[41]
+Overfull \hbox (6.79999pt too wide) in paragraph at lines 87--87
+ [][] 
+ []
+
+
+Overfull \hbox (6.79999pt too wide) in paragraph at lines 88--88
+ [][] 
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[42]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[43]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[44]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 206.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 206.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 206.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 222.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 222.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 222.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 222.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 222.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 222.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[45]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[46]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[47]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[48]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 327.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 327.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[49]
+PGFPlots: reading {data/sim_1500.dat}
+PGFPlots: reading {data/sim_1500.dat}
+PGFPlots: reading {data/sim_1500_noff.dat}
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[50] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
+(Font)              scaled to size 23.63593pt on input line 442.
+LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/m/n' will be
+(Font)              scaled to size 16.41594pt on input line 444.
+LaTeX Font Info:    Font shape `TU/texgyrecursor(0)/b/n' will be
+(Font)              scaled to size 16.41594pt on input line 444.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[51]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[52])
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 13.59999pt, for example:
+(fancyhdr)                \setlength{\headheight}{13.59999pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
+
+[53] (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.aux (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/00_loinoidau.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/00b_thuatngu.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/01_gioithieu.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/02_thietke.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/03_firmware.aux) (c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\parts/04_lapdat.aux))
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
@@ -1329,12 +1895,12 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 48940 strings out of 402429
- 1175567 string characters out of 5437499
- 2214362 words of memory out of 5000000
- 77559 multiletter control sequences out of 15000+600000
- 636015 words of font info for 109 fonts, out of 8000000 for 9000
+ 50208 strings out of 402429
+ 1207316 string characters out of 5437499
+ 2221398 words of memory out of 5000000
+ 78731 multiletter control sequences out of 15000+600000
+ 636087 words of font info for 118 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 106i,15n,108p,870b,1311s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 106i,19n,108p,941b,2223s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.xdv (17 pages, 457532 bytes).
+Output written on c:\Users\Hi\Downloads\UNIDRIVE_LITE_report\ME4169-Microprocessor-Final-term-Project\Department of Administration Services\build\main.xdv (68 pages, 1270800 bytes).
