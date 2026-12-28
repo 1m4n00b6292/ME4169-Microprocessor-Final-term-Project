@@ -1,0 +1,36 @@
+%!TEX program = xelatex
+% =====================================================================
+%  TRANG BÌA (in riêng) - Biên dịch: XeLaTeX -> build/cover.pdf
+%  Bố cục nằm trong parts/00a_bia.tex
+% =====================================================================
+\documentclass[a4paper,12pt]{extreport}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,
+  UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\newcommand{\bosung}[1]{\textcolor{red}{\textbf{[Cần bổ sung: #1]}}}
+
+% ---------------- Thông tin trang bìa (SỬA Ở ĐÂY) ----------------
+\newcommand{\truong}{ĐẠI HỌC BÁCH KHOA HÀ NỘI}
+\newcommand{\khoa}{TRƯỜNG CƠ KHÍ}
+\newcommand{\hocphan}{ME4169 -- VI XỬ LÝ}
+\newcommand{\gvhd}{TS. Dương Văn Lạc}
+\newcommand{\malop}{175702 - ME4169}
+\newcommand{\hockyy}{20261}
+\newcommand{\nhomcm}{NHÓM CHUYÊN MÔN ROBOT}
+\newcommand{\svA}{Chu Đắc Vinh Quang}
+\newcommand{\mssvA}{20236292}
+\newcommand{\lopA}{CTTN Cơ điện tử - 01}
+\newcommand{\svB}{Nguyễn Anh Kiệt}
+\newcommand{\mssvB}{20236213}
+\newcommand{\lopB}{CTTN Cơ điện tử - 01}
+
+\begin{document}
+\input{parts/00a_bia}
+\end{document}

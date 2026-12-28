@@ -1,0 +1,64 @@
+%!TEX root = ../cover.tex
+%!TEX program = xelatex
+% =====================================================================
+%  00a - TRANG BÌA (tên, MSSV, lớp, học kỳ: sửa trong cover.tex)
+% =====================================================================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1cm,y=-1cm,
+  every node/.style={inner sep=0pt},
+  L/.style={anchor=base west,align=left,yshift=-4pt}, C/.style={anchor=center,align=center}]
+\begin{scope}[shift={(current page.north west)}]
+  % khung viền kép
+  \draw[line width=1.6pt] (2.5,1.8) rectangle (19,27.7);
+  \draw[line width=0.6pt] (2.62,1.92) rectangle (18.88,27.58);
+  % đầu trang
+  \node[C,font=\large\bfseries] at (10.75,2.85) {\truong};
+  \node[C,font=\large\bfseries] at (10.75,3.45) {\khoa};
+  \node[C,font=\large\bfseries] at (10.75,4.05) {\nhomcm};
+  \draw[line width=0.8pt] (8.4,4.55) -- (13.1,4.55);
+  \node[C] at (10.75,6.75) {\includegraphics[height=3.7cm]{figures/logo_hust.png}};
+  % tên bài
+  \node[C,font=\LARGE\bfseries] at (10.75,10.1) {BÀI TẬP LỚN MÔN HỌC};
+  \node[C,font=\fontsize{28}{32}\selectfont\bfseries] at (10.75,11.25) {VI XỬ LÝ};
+  \node[L] at (2.95,13.0) {HỌC KÌ:\enspace\textbf{\hockyy}};
+  \node[L] at (11.6,13.0) {MÃ HỌC PHẦN:\enspace\textbf{ME4169}};
+  \node[L] at (2.95,14.1) {ĐẦU ĐỀ:};
+  \node[anchor=north west,align=left,text width=13.2cm] at (5.3,13.79) {\setstretch{1.15}\textbf{UNIDRIVE LITE -- BỘ ĐIỀU KHIỂN TỐC ĐỘ ĐỘNG CƠ DC VÒNG KÍN SỬ DỤNG ATMEGA88PA}\par};
+  % bảng thông tin
+  \foreach \y in {15.6,16.4,17.2,18.0,18.8,19.6,20.4} {\draw (2.62,\y) -- (18.88,\y);}
+  \draw (7.1,15.6) -- (7.1,20.4);
+  \draw (13,16.4) -- (13,19.6);
+  \node[L,font=\bfseries] at (2.95,16.0) {Người hướng dẫn};
+  \node[L,font=\bfseries] at (7.35,16.0) {\gvhd};
+  \node[L,font=\bfseries] at (2.95,16.8) {Thông tin sinh viên};
+  \node[L,font=\bfseries] at (7.35,16.8) {Sinh viên 1};
+  \node[L,font=\bfseries] at (13.25,16.8) {Sinh viên 2};
+  \node[L] at (2.95,17.6) {Sinh viên thực hiện};
+  \node[L,font=\bfseries] at (7.35,17.6) {\svA};
+  \node[L,font=\bfseries] at (13.25,17.6) {\svB};
+  \node[L] at (2.95,18.4) {Mã số sinh viên};
+  \node[L,font=\bfseries] at (7.35,18.4) {\mssvA};
+  \node[L,font=\bfseries] at (13.25,18.4) {\mssvB};
+  \node[L] at (2.95,19.2) {Lớp chuyên ngành};
+  \node[L,font=\bfseries] at (7.35,19.2) {\lopA};
+  \node[L,font=\bfseries] at (13.25,19.2) {\lopB};
+  \node[L] at (2.95,20.0) {Lớp tín chỉ};
+  \node[L,font=\bfseries] at (7.35,20.0) {\malop};
+  % ký duyệt
+  \node[L] at (2.95,21.3) {Ngày kí duyệt: \ldots\ldots/\ldots\ldots/20\ldots\ldots};
+  \node[L] at (11.6,21.3) {Ngày bảo vệ: \ldots\ldots/\ldots\ldots/20\ldots\ldots};
+  \node[L] at (2.95,22.5) {Ký tên \makebox[3.6cm]{\dotfill}};
+  % đánh giá
+  \draw (2.62,23.4) -- (18.88,23.4);
+  \draw (2.62,26.2) -- (18.88,26.2);
+  \draw (7.1,23.4) -- (7.1,26.2);
+  \draw (13,23.4) -- (13,26.2);
+  \node[C,font=\bfseries] at (4.86,24.45) {ĐÁNH GIÁ};
+  \node[C,font=\bfseries] at (4.86,25.15) {CỦA THẦY HỎI THI};
+  \node[C,font=\bfseries] at (10.05,24.2) {\ldots\ldots\ / 10};
+  \node[C,font=\bfseries] at (15.94,24.2) {\ldots\ldots\ / 10};
+  \node[L] at (7.35,25.75) {Ký tên \makebox[3.9cm]{\dotfill}};
+  \node[L] at (13.25,25.75) {Ký tên \makebox[3.9cm]{\dotfill}};
+  \node[C,font=\bfseries] at (10.75,26.9) {Hà Nội, \ldots\ldots/20\ldots\ldots};
+\end{scope}
+\end{tikzpicture}
