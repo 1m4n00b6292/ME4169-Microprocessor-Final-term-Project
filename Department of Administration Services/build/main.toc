@@ -2,9 +2,9 @@
 \contentsline {chapter}{Lời cảm ơn}{iii}{chapter*.2}%
 \xpg@aux {}{vietnamese}
 \contentsline {chapter}{Danh mục hình vẽ}{viii}{chapter*.2}%
-\contentsline {chapter}{Danh mục bảng biểu}{ix}{chapter*.2}%
-\contentsline {chapter}{Danh mục thuật ngữ và từ viết tắt}{x}{chapter*.3}%
-\contentsline {chapter}{Đề bài học phần}{xv}{figure.caption.4}%
+\contentsline {chapter}{Danh mục bảng biểu}{x}{chapter*.2}%
+\contentsline {chapter}{Danh mục thuật ngữ và từ viết tắt}{xi}{chapter*.3}%
+\contentsline {chapter}{Đề bài học phần}{xvi}{figure.caption.4}%
 \contentsline {chapter}{\numberline {1}Giới thiệu}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Điều khiển động cơ DC trong đời sống và công nghiệp}{1}{section.1.1}%
 \contentsline {subsection}{\numberline {1.1.1}Động cơ DC và nhu cầu điều khiển tốc độ}{1}{subsection.1.1.1}%
@@ -98,3 +98,12 @@
 \contentsline {subsection}{\numberline {4.5.3}Vận hành}{51}{subsection.4.5.3}%
 \contentsline {subsection}{\numberline {4.5.4}Tùy biến cho động cơ khác}{52}{subsection.4.5.4}%
 \contentsline {section}{\numberline {4.6}Chạy thử thực tế}{52}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Kết luận và hướng phát triển}{54}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Tổng kết}{54}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Hạn chế}{54}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Hướng phát triển: \textsc {UniDrive V1}}{55}{section.5.3}%
+\contentsline {chapter}{\numberline {A}Mã nguồn firmware}{58}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Schematic}{59}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Danh sách linh kiện đầy đủ (BOM)}{61}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Layout mạch in}{63}{appendix.D}%
+\contentsline {chapter}{\numberline {E}Tài liệu tham khảo}{65}{appendix.E}%
