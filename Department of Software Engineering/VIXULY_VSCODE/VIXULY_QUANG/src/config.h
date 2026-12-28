@@ -183,7 +183,7 @@
 
 /* Starting gains - PLACEHOLDERS, tune on the real motor. Unit = encoder velocity unit. */
 #define MOTION_KP               0.03f
-#define MOTION_KI               0.2f
+#define MOTION_KI               0.85f
 #define MOTION_KD               0
 #define MOTION_KFF              0.085f    /* duty per velocity unit, 0 = off */
 #define MOTION_ACCEL            6000       /* setpoint ramp (units/s), 0 = off */
