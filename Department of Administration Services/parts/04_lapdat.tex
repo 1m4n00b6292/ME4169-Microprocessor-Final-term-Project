@@ -6,7 +6,69 @@
 \chapter{Lắp ráp, đo kiểm và vận hành}
 \label{ch:lapdat}
 
+Các chương trước đã trình bày thiết kế phần cứng, cấu trúc firmware và cách tính bộ điều khiển. Chương này trả lời câu hỏi: khi lắp ráp thành sản phẩm thật, \proj{} có hoạt động đúng như tính toán hay không?
+
+Nhóm tuân theo nguyên tắc \emph{kiểm tra từng bước trước khi đi tiếp}: kiểm tra ngắn mạch trước khi cấp nguồn, đo các ray nguồn trước khi chạy động cơ, chạy open-loop trước khi đóng vòng PID. Nhờ vậy, khi có lỗi, phạm vi cần tìm được thu hẹp ngay. Hình~\ref{fig:quytrinh_kiemthu} tóm tắt trình tự này.
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  st/.style={draw=blk,thick,rounded corners=3pt,fill=blkfill,minimum width=33mm,minimum height=15mm,align=center,font=\small},
+  ar/.style={-{Stealth[length=2.5mm]},thick}]
+  \node[st] (a) at (0,0) {\textbf{Lắp ráp}\\từng khối, đo nguồn\\(mục~\ref{sec:laprap})};
+  \node[st] (b) at (4.6,0) {\textbf{Đo tín hiệu}\\PWM, encoder, UART\\(mục~\ref{sec:oscillo})};
+  \node[st] (c) at (9.2,0) {\textbf{Vận hành}\\kết nối, chọn chế độ\\(mục~\ref{sec:huongdan})};
+  \node[st,fill=iofill] (d) at (13.8,0) {\textbf{Chạy thử}\\theo 8 kịch bản\\(mục~\ref{sec:chaythu})};
+  \draw[ar] (a) -- (b);
+  \draw[ar] (b) -- (c);
+  \draw[ar] (c) -- (d);
+  \draw[ar,dashed,black!60] (d.south) -- ++(0,-0.8) -| node[pos=0.25,below,font=\small,text=black]{không đạt: sửa mạch hoặc firmware rồi kiểm tra lại} (a.south);
+\end{tikzpicture}}
+\caption{Trình tự lắp ráp, đo kiểm và chạy thử \proj}
+\label{fig:quytrinh_kiemthu}
+\end{figure}
+
+Hình~\ref{fig:thietbido} là bàn đo kiểm của nhóm khi hệ thống đang chạy; chức năng của từng thiết bị được liệt kê ở Bảng~\ref{tab:thietbido}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0] (img) at (0,0) {\hinh[0.76\linewidth]{figures/measure_equipment.jpg}{Ảnh các thiết bị đo kiểm}};
+  \begin{scope}[x={(img.south east)},y={(img.north west)},
+    so/.style={circle,draw=white,thick,fill=hustred,text=white,font=\footnotesize\bfseries,inner sep=1.5pt,minimum size=5mm}]
+    \node[so] at (0.262,0.845) {1};
+    \node[so] at (0.722,0.800) {2};
+    \node[so] at (0.288,0.945) {3};
+    \node[so] at (0.080,0.300) {4};
+    \node[so] at (0.295,0.310) {5};
+    \node[so] at (0.195,0.130) {6};
+    \node[so] at (0.785,0.200) {7};
+  \end{scope}
+\end{tikzpicture}
+\caption[Bàn đo kiểm của nhóm]{Bàn đo kiểm: (1)--(5) xem Bảng~\ref{tab:thietbido}, (6) \proj, (7) động cơ có encoder}
+\label{fig:thietbido}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Thiết bị dùng để đo kiểm và chạy thử}
+\label{tab:thietbido}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Số} & \textbf{Thiết bị} & \textbf{Mục đích}\\
+\midrule
+1 & Đồng hồ vạn năng OWON D35T & Kiểm tra ngắn mạch, hở mạch trước khi cấp nguồn\\
+2 & Nguồn DC OWON SPE3103 & Cấp \SI{12}{\volt}, giới hạn dòng \SI{100}{\milli\ampere} ở lần cấp nguồn đầu tiên\\
+3 & Máy hiện sóng Rigol DHO804 & Đo PWM, encoder, UART và ripple các ray nguồn\\
+4 & Arduino Nano (Arduino as ISP) & Ghi fuse và nạp firmware qua J6\\
+5 & Mạch chuyển USB--UART FT232RL & Gửi lệnh đặt tốc độ từ máy tính qua J3\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Lắp ráp bo mạch}
+\label{sec:laprap}
 Bo mạch được lắp ráp và kiểm tra theo từng khối, từ nguồn tới tải, để nếu có lỗi thì khoanh vùng được ngay và không làm hỏng các linh kiện đắt tiền:
 \begin{enumerate}
   \item \textbf{Khối bảo vệ và nguồn:} hàn J1, Q1, D1, R2, U1, L2, các tụ và cầu phân áp R5/R7, U3. Cấp \SI{12}{\volt} qua nguồn có giới hạn dòng (\SI{100}{\milli\ampere}), kiểm tra các ray nguồn và thử cắm ngược cực.
@@ -24,12 +86,12 @@ Bo mạch được lắp ráp và kiểm tra theo từng khối, từ nguồn t�
 \toprule
 \textbf{Điểm đo} & \textbf{Ray} & \textbf{Lý thuyết} & \textbf{Đo được} & \textbf{Ripple (p-p)}\\
 \midrule
-TP2 & +12V (sau chống ngược cực) & $\approx\SI{12.0}{\volt}$ & \bosung{} & \bosung{}\\
-TP3 & +5V & \SI{4.98}{\volt} & \bosung{} & \bosung{}\\
-TP1 & +5VA (AVCC) & \SI{4.98}{\volt} & \bosung{} & \bosung{}\\
-TP6 & +3.3V & \SI{3.30}{\volt} & \bosung{} & \bosung{}\\
-TP7 & OE (TXB0106) & \SI{3.34}{\volt} & \bosung{} & --\\
--- & Thử cắm ngược cực & Không hỏng & \bosung{} & --\\
+TP2 & +12V (sau chống ngược cực) & $\approx\SI{12.0}{\volt}$ & \SI{11.95}{\volt} & \SI{88.046}{\milli\volt}\\
+TP3 & +5V & \SI{4.98}{\volt} & \SI{4.974}{\volt} & \SI{9.155}{\milli\volt}\\
+TP1 & +5VA (AVCC) & \SI{4.98}{\volt} & \SI{4.973}{\volt} & \SI{9.155}{\milli\volt}\\
+TP6 & +3.3V & \SI{3.30}{\volt} & \SI{3.286}{\volt} & \SI{7.219}{\milli\volt}\\
+TP7 & OE (TXB0106) & \SI{3.34}{\volt} & \SI{3.310}{\volt} & --\\
+-- & Thử cắm ngược cực & Không hỏng & Không hỏng & --\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -84,303 +146,11 @@ Các phép đo được thực hiện bằng máy hiện sóng Rigol DHO804 (1.2
 
 \begin{figure}[H]
 \centering
-\begin{subfigure}{0.49\linewidth}\centering\hinh[\linewidth]{figures/osc_ripple.png}{Ripple ray +5V}\caption{Ripple ray +5V}\end{subfigure}\hfill
-\begin{subfigure}{0.49\linewidth}\centering\hinh[\linewidth]{figures/osc_uart.png}{Khung UART khi gửi ``200\textbackslash n''}\caption{Khung UART}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\centering\hinh[\linewidth]{figures/osc_ripple.jpg}{Ripple ray +5V}\caption{Ripple ray +5V}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering\hinh[\linewidth]{figures/osc_uart.jpg}{Khung UART khi gửi ``200\textbackslash n''}\caption{Khung UART}\end{subfigure}
 \caption{Đo ripple nguồn và tín hiệu UART}
 \label{fig:osc_other}
 \end{figure}
-
-\section{Tính toán encoder}
-\label{sec:encoder}
-
-\subsection{Độ phân giải và công thức tính tốc độ}
-Encoder có $PPR=20$ xung/vòng mỗi kênh. Với giải mã $\times4$, số đếm mỗi vòng:
-\begin{equation}
-  CPR = 4\cdot PPR = 4\times20 = 80 \ \text{đếm/vòng}.
-\end{equation}
-Firmware đo tốc độ theo phương pháp \textbf{đếm xung trong cửa sổ thời gian cố định} (phương pháp M) với $T_w=\SI{50}{\milli\second}$. Gọi $\Delta N$ là số đếm thay đổi trong cửa sổ, $\Delta t$ là thời gian thực của cửa sổ (ms):
-\begin{equation}
-  v = \frac{\Delta N\cdot1000}{\Delta t}\ \ [\text{đếm/s}],\qquad
-  n = \frac{60\,v}{CPR}\ \ [\text{rpm}].
-\end{equation}
-Độ phân giải tốc độ (ứng với $\Delta N=1$):
-\begin{equation}
-  \Delta n_{min}=\frac{60}{CPR\cdot T_w}=\frac{60}{80\times0{,}05}=\SI{15}{rpm}.
-\end{equation}
-
-\subsection{Tần số tín hiệu và giới hạn tốc độ}
-Ở setpoint lớn nhất $n_{max}=\SI{2700}{rpm}$:
-\begin{align}
-  f_A &= \frac{n_{max}}{60}\cdot PPR = \frac{2700}{60}\times20 = \SI{900}{\hertz},\\
-  v_{max} &= \frac{n_{max}}{60}\cdot CPR = 45\times80 = 3600\ \text{đếm/s}\ \Rightarrow\ \Delta N = 180\ \text{đếm/cửa sổ}.
-\end{align}
-Khoảng cách giữa hai sườn liên tiếp (của A hoặc B) là $1/3600\approx\SI{278}{\micro\second}$, lớn hơn nhiều so với độ trễ lọc $\SI{50}{\micro\second}$. Giới hạn lý thuyết của bộ lọc ($N=4$, $f_s=\SI{80}{\kilo\hertz}$) là một sườn mỗi \SI{50}{\micro\second}, tức $20\,000$ đếm/s:
-\begin{equation}
-  n_{lim}=\frac{20\,000\times60}{80}=\SI{15000}{rpm},
-\end{equation}
-đủ dư cho động cơ đang dùng. Để giữ an toàn, nên dùng tối đa khoảng 50\,\% giới hạn này.
-
-\begin{table}[H]
-\centering\small
-\caption{Thông số encoder theo tốc độ ($PPR=20$, $T_w=\SI{50}{\milli\second}$)}
-\label{tab:encoder}
-\begin{tabular}{@{}rrrrr@{}}
-\toprule
-\textbf{Tốc độ (rpm)} & \textbf{$f_A$ (Hz)} & \textbf{Đếm/s} & \textbf{$\Delta N$ / cửa sổ} & \textbf{Sai số lượng tử}\\
-\midrule
-150 & 50 & 200 & 10 & $\pm10{,}0\,\%$\\
-500 & 167 & 667 & 33 & $\pm3{,}0\,\%$\\
-1000 & 333 & 1333 & 67 & $\pm1{,}5\,\%$\\
-1500 & 500 & 2000 & 100 & $\pm1{,}0\,\%$\\
-2700 & 900 & 3600 & 180 & $\pm0{,}6\,\%$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Bảng~\ref{tab:encoder} cho thấy nhược điểm của phương pháp M: ở tốc độ thấp, sai số lượng tử lớn ($\pm$\SI{15}{rpm} là $\pm10\,\%$ tại \SI{150}{rpm}). Có thể cải thiện bằng encoder nhiều xung hơn, cửa sổ dài hơn (đánh đổi độ trễ), hoặc phương pháp T (đo chu kỳ xung) ở tốc độ thấp.
-
-\subsection{Kiểm chứng phép đo tốc độ}
-Để kiểm chứng giá trị RPM hiển thị trên TFT, nhóm so sánh với: (i) tần số kênh A đo trên máy hiện sóng, quy đổi $n=60\,f_A/PPR$; (ii) một encoder thứ hai (cảm biến từ, nam châm hướng kính gắn trên mặt bích in 3D ở đầu trục).
-
-\begin{table}[H]
-\centering\small
-\caption{So sánh tốc độ hiển thị và tốc độ đo độc lập}
-\label{tab:verify}
-\begin{tabular}{@{}rrrrr@{}}
-\toprule
-\textbf{Đặt (rpm)} & \textbf{TFT (rpm)} & \textbf{$f_A$ máy hiện sóng (Hz)} & \textbf{$60f_A/PPR$ (rpm)} & \textbf{Sai lệch (\%)}\\
-\midrule
-500 & \bosung{} & \bosung{} & \bosung{} & \bosung{}\\
-1500 & \bosung{} & \bosung{} & \bosung{} & \bosung{}\\
-2700 & \bosung{} & \bosung{} & \bosung{} & \bosung{}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Tính toán vòng điều khiển PID}
-\label{sec:pid}
-
-\subsection{Mô hình hoá đối tượng điều khiển}
-\label{subsec:plant}
-Đối tượng điều khiển gồm ba thành phần: \textbf{động cơ DC chổi than} (cơ cấu chấp hành), \textbf{encoder} (tín hiệu phản hồi) và \textbf{xung PWM} (tín hiệu điều khiển).
-
-\paragraph{Phương trình phần điện.} Theo định luật Kirchhoff cho mạch phần ứng:
-\begin{equation}
-  L\frac{di}{dt} + Ri = V - K_e\,\omega,
-\end{equation}
-trong đó $L$, $R$ là điện cảm và điện trở phần ứng, $i$ là dòng phần ứng, $V$ là điện áp đặt vào, $K_e$ là hệ số sức phản điện động, $\omega$ là tốc độ góc của trục. Với động cơ công suất nhỏ, hằng số thời gian điện $L/R$ rất nhỏ so với hằng số thời gian cơ nên bỏ qua thành phần cảm kháng ($L\,di/dt\approx0$):
-\begin{equation}
-  V = Ri + K_e\,\omega.
-  \label{eq:pid_elec}
-\end{equation}
-
-\paragraph{Phương trình phần cơ.} Theo định luật II Newton cho chuyển động quay, với mômen điện từ $T=K_t\,i$:
-\begin{equation}
-  J\frac{d\omega}{dt} + b\,\omega = K_t\,i,
-  \label{eq:pid_mech}
-\end{equation}
-với $J$ là mômen quán tính của rôto và tải, $b$ là hệ số ma sát nhớt, $K_t$ là hệ số mômen.
-
-\paragraph{Hàm truyền.} Từ \eqref{eq:pid_elec}, $i=(V-K_e\omega)/R$. Thay vào \eqref{eq:pid_mech}:
-\begin{equation}
-  J\dot{\omega} + \Big(b + \frac{K_tK_e}{R}\Big)\omega = \frac{K_t}{R}\,V.
-\end{equation}
-Biến đổi Laplace với điều kiện đầu bằng 0, chia cả tử và mẫu cho $J$:
-\begin{equation}
-  \frac{\Omega(s)}{V(s)} = \frac{K_t/R}{Js + b + K_tK_e/R}
-  = \frac{K_t/(RJ)}{s + \dfrac{b}{J} + \dfrac{K_tK_e}{RJ}}.
-\end{equation}
-Đặt $\dfrac{1}{T}=\dfrac{K_tK_e}{RJ}+\dfrac{b}{J}$ và $K=\dfrac{K_tT}{RJ}=\dfrac{K_t}{K_tK_e+bR}$, động cơ là một khâu quán tính bậc nhất:
-\begin{equation}
-  G(s)=\frac{\Omega(s)}{V(s)}=\frac{K}{Ts+1},
-  \label{eq:pid_plant}
-\end{equation}
-với $K$ là hệ số khuếch đại tĩnh và $T$ là hằng số thời gian cơ.
-
-\paragraph{Quan hệ PWM -- tốc độ.} PWM 8 bit với độ rộng xung $n\in[0,255]$ tạo điện áp trung bình $V=V_{ref}\,n/255$, với $V_{ref}=\SI{12}{\volt}$. Ở chế độ xác lập ($s=0$), $\Omega=KV$, do đó:
-\begin{equation}
-  \omega = \frac{K\,V_{ref}}{255}\,n = H\cdot n,\qquad H=\frac{K\,V_{ref}}{255}.
-  \label{eq:pid_H}
-\end{equation}
-
-\subsection{Tính hệ số truyền thẳng $K_{ff}$}
-\label{subsec:kff}
-Hệ số truyền thẳng là nghịch đảo của $H$: muốn đạt tốc độ đặt $\omega_{ref}$ ở xác lập thì cần độ rộng xung
-\begin{equation}
-  n_{ff}=K_{ff}\,\omega_{ref},\qquad K_{ff}=\frac{1}{H}=\frac{255}{K\,V_{ref}}.
-\end{equation}
-Do chưa đo được trực tiếp $K_t$, $K_e$, $R$, $J$, $b$, để đơn giản bài toán, $H$ được xác định từ tốc độ không tải $\omega_{nl}$ khi chạy ở độ rộng xung tối đa ($n=255$):
-\begin{equation}
-  \omega_{nl}=255\,H\ \Rightarrow\ K_{ff}=\frac{255}{\omega_{nl}}.
-\end{equation}
-Theo catalogue động cơ DC 370, tốc độ không tải tại \SI{12}{\volt} vào khoảng $\omega_{nl}\approx\SI{3000}{rpm}$ (giá trị ước lượng), suy ra:
-\begin{equation}
-  K_{ff}=\frac{255}{3000}\approx0{,}085\ \text{duty/rpm},\qquad H=\frac{1}{K_{ff}}\approx\SI{11.8}{rpm}/\text{duty}.
-\end{equation}
-Giá trị này chỉ gần đúng: khi có tải, ma sát khô và vùng chết ở PWM thấp, tốc độ thực tế thấp hơn mô hình tuyến tính; phần sai lệch còn lại do khâu PID bù.
-
-\subsection{Tính toán $K_p$, $K_i$}
-\label{subsec:kpki_calc}
-Quy đổi theo độ rộng xung, đối tượng \eqref{eq:pid_plant} trở thành
-\begin{equation}
-  G_n(s)=\frac{\omega(s)}{n(s)}=\frac{H}{Ts+1},\qquad H=\frac{1}{K_{ff}}.
-\end{equation}
-Bộ điều khiển PI viết dưới dạng $C(s)=K_p\Big(1+\dfrac{1}{T_i s}\Big)$ với $K_i=K_p/T_i$. Chọn thời gian tích phân bằng hằng số thời gian của động cơ, $T_i=T$, để \emph{điểm không của PI triệt tiêu cực của động cơ}. Hàm truyền hở khi đó là
-\begin{equation}
-  L(s)=C(s)\,G_n(s)=K_p\,\frac{Ts+1}{Ts}\cdot\frac{H}{Ts+1}=\frac{K_pH}{Ts},
-\end{equation}
-và hàm truyền kín có dạng quán tính bậc nhất:
-\begin{equation}
-  \frac{\omega(s)}{\omega_{ref}(s)}=\frac{L(s)}{1+L(s)}=\frac{1}{\tau_{cl}s+1},\qquad
-  \tau_{cl}=\frac{T}{K_pH}=\frac{T\,K_{ff}}{K_p}.
-\end{equation}
-Chọn trước hằng số thời gian vòng kín mong muốn $\tau_{cl}$, ta có:
-\begin{equation}
-  \boxed{\;K_p=\frac{K_{ff}\,T}{\tau_{cl}},\qquad K_i=\frac{K_p}{T}=\frac{K_{ff}}{\tau_{cl}}\;}
-  \label{eq:kpki}
-\end{equation}
-Nhận xét: $K_i$ chỉ phụ thuộc $K_{ff}$ và $\tau_{cl}$, không phụ thuộc $T$; chỉ $K_p$ cần biết hằng số thời gian cơ của động cơ.
-
-Với $K_{ff}=0{,}085$, hằng số thời gian cơ \emph{giả định} $T=\SI{0.05}{\second}$ (ước lượng cho động cơ 370 cỡ nhỏ, chưa đo) và chọn $\tau_{cl}=\SI{0.1}{\second}$ (vòng kín nhanh gấp đôi động cơ hở):
-\begin{equation}
-  K_p=\frac{0{,}085\times0{,}05}{0{,}1}\approx0{,}043\ \text{duty/rpm},\qquad
-  K_i=\frac{0{,}085}{0{,}1}=0{,}85\ \text{duty/(rpm}\cdot\text{s)}.
-\end{equation}
-Ở dạng rời rạc với $T_s=\SI{50}{\milli\second}$, mỗi chu kỳ khâu tích phân cộng thêm $K_iT_s\,e=0{,}0425\,e$. Khâu vi phân không cần thiết với đối tượng bậc nhất nên chọn $K_d=0$.
-
-\begin{table}[H]
-\centering\small
-\caption{Hệ số $K_p$, $K_i$ tính toán theo phương pháp triệt tiêu cực -- không}
-\label{tab:kpki_calc}
-\begin{tabular}{@{}llc@{}}
-\toprule
-\textbf{Đại lượng} & \textbf{Công thức} & \textbf{Giá trị}\\
-\midrule
-$K_{ff}$ & $255/\omega_{nl}$ & 0,085 duty/rpm\\
-$T$ (giả định) & -- & \SI{0.05}{\second}\\
-$\tau_{cl}$ (chọn) & -- & \SI{0.1}{\second}\\
-$K_p$ & $K_{ff}T/\tau_{cl}$ & 0,043 duty/rpm\\
-$K_i$ & $K_{ff}/\tau_{cl}$ & 0,85 duty/(rpm$\cdot$s)\\
-$K_d$ & -- & 0\\
-\bottomrule
-\end{tabular}
-\end{table}
-Đây là các giá trị khởi đầu cho quá trình tinh chỉnh ở mục~\ref{subsec:kpki_tune}.
-
-\subsection{Cấu trúc bộ điều khiển}
-Bộ điều khiển vận tốc gồm khâu PID kết hợp feed-forward. Ở dạng liên tục:
-\begin{equation}
-  u(t) = K_{ff}\,r(t) + K_p\,e(t) + K_i\int_0^t e(\tau)\,d\tau - K_d\,\frac{dy(t)}{dt},\qquad e = r - y,
-\end{equation}
-trong đó $r$ là setpoint sau khâu setpoint ramp (rpm), $y$ là tốc độ đo (rpm), $u$ là độ rộng xung ($-255\ldots255$). Khâu vi phân lấy theo \emph{giá trị đo} thay vì sai số để tránh ``cú đá'' khi setpoint thay đổi đột ngột.
-
-Rời rạc hóa với chu kỳ lấy mẫu $T_s=\SI{50}{\milli\second}$ ($k$ là chỉ số mẫu):
-\begin{align}
-  P[k] &= K_p\,e[k],\\
-  I[k] &= I[k-1] + K_i T_s\, e[k],\\
-  D_{raw}[k] &= -\frac{K_d}{T_s}\big(y[k]-y[k-1]\big),\qquad
-  D[k] = D[k-1] + \tfrac{1}{4}\big(D_{raw}[k]-D[k-1]\big),\\
-  u[k] &= \operatorname{sat}_{\pm255}\big(K_{ff}\,r[k] + P[k] + I[k] + D[k]\big).
-\end{align}
-Khâu D được lọc thông thấp bậc nhất (hệ số $1/4$, tương ứng \texttt{MOTION\_D\_FILTER\_SHIFT = 2}) để giảm ảnh hưởng của nhiễu lượng tử \SI{15}{rpm}.
-
-\subsection{Biểu diễn dấu phẩy tĩnh Q8}
-Các hệ số được nhân với $2^8=256$ và làm tròn khi biên dịch: $K^{Q8}=\lfloor 256K+0{,}5\rfloor$. Tích phân được lưu ở dạng Q16 để không mất độ chính xác khi cộng dồn các giá trị rất nhỏ.
-
-\begin{table}[H]
-\centering\small
-\caption{Hệ số PID trong \texttt{config.h} và giá trị dấu phẩy tĩnh thực tế}
-\label{tab:gains}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-\textbf{Hệ số} & \textbf{Giá trị đặt} & \textbf{Q8} & \textbf{Giá trị thực} & \textbf{Đơn vị}\\
-\midrule
-$K_p$ & 0,03 & 8 & 0,03125 & duty/rpm\\
-$K_i$ & 0,2 & 51 & 0,1992 & duty/(rpm$\cdot$s)\\
-$K_d$ & 0 & 0 & 0 & duty$\cdot$s/rpm\\
-$K_{ff}$ & 0,085 & 22 & 0,0859 & duty/rpm\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Hệ số tích phân theo mẫu được tính trước một lần (hàm \texttt{recompute()}):
-\begin{equation}
-  \begin{aligned}
-  K_iT_s\big|_{Q16} &= \frac{K_i^{Q8}\cdot T_s[\text{ms}]\cdot256}{1000} = \frac{51\times50\times256}{1000}=652\\
-  &\Rightarrow\ \frac{652}{65536}\approx0{,}00995\approx K_iT_s=0{,}2\times0{,}05.
-  \end{aligned}
-\end{equation}
-
-\subsection{Ý nghĩa và cách chọn các hệ số}
-\paragraph{Feed-forward $K_{ff}$.} Ở trạng thái xác lập, tốc độ động cơ DC gần như tỉ lệ với điện áp trung bình, tức tỉ lệ với độ rộng xung. Như đã tính ở mục~\ref{subsec:kff}, $K_{ff}=255/\omega_{nl}\approx0{,}085$ với $\omega_{nl}\approx\SI{3000}{rpm}$ lấy từ catalogue động cơ 370. Sau khi làm tròn Q8, giá trị thực trong firmware là $0{,}0859$, tương ứng $\omega_{nl}\approx\SI{2970}{rpm}$ (sai khác khoảng 1\,\%). Tại setpoint tối đa \SI{2700}{rpm}, riêng khâu feed-forward đã cấp $u_{ff}=0{,}0859\times2700\approx232$, còn lại khoảng 23 đơn vị (9\,\%) dự trữ cho PID bù tải. Nhờ feed-forward, khâu PID chỉ phải xử lý \emph{phần sai lệch} do tải và phi tuyến, nên có thể dùng $K_p$ nhỏ, tránh dao động do nhiễu lượng tử.
-
-\paragraph{Khâu tỉ lệ $K_p$.} Với sai số bằng đúng một mức lượng tử (\SI{15}{rpm}), khâu P chỉ đóng góp $0{,}03125\times15\approx0{,}47$ đơn vị duty -- nhỏ hơn 1 bước PWM, nên nhiễu đo không làm PWM ``rung''. Khi sai số lớn (ví dụ \SI{300}{rpm} khi có tải đột ngột), khâu P cấp $\approx9{,}4$ đơn vị.
-
-\paragraph{Khâu tích phân $K_i$.} Triệt tiêu sai số xác lập do tải và do sai lệch giữa $K_{ff}$ với động cơ thực. Với sai số \SI{100}{rpm} kéo dài, khâu I tăng $0{,}2\times100=20$ đơn vị duty mỗi giây.
-
-\paragraph{Khâu vi phân $K_d=0$.} Vì đo tốc độ có nhiễu lượng tử \SI{15}{rpm} và chu kỳ lấy mẫu dài, khâu D khuếch đại nhiễu nhiều hơn là cải thiện đáp ứng, nên được tắt.
-
-\paragraph{Anti-windup.} Tích phân bị giới hạn trong $\pm255$ và bị ``đóng băng'' khi đầu ra đã bão hòa mà sai số vẫn cùng dấu (conditional integration), tránh vọt lố lớn sau khi động cơ bị kẹt hoặc khi tăng tốc mạnh.
-
-\paragraph{Setpoint ramp.} Setpoint được tăng tối đa $6000\times0{,}05=300$ rpm mỗi chu kỳ, tức đi từ 0 tới \SI{2700}{rpm} trong $\approx\SI{0.45}{\second}$, giảm dòng khởi động và giật cơ khí.
-
-\subsection{Tinh chỉnh $K_p$, $K_i$ thực nghiệm}
-\label{subsec:kpki_tune}
-Các hệ số ở mục~\ref{subsec:kpki_calc} dựa trên $\omega_{nl}$ lấy từ catalogue và $T$ giả định, nên được dùng làm điểm khởi đầu rồi tinh chỉnh trên động cơ thực theo quy trình:
-\begin{enumerate}
-  \item Đặt \texttt{APP\_OPEN\_LOOP = 1}, tăng dần PWM để xác nhận chiều quay, chiều đếm encoder (\texttt{MOTOR\_INVERT}, \texttt{ENC\_INVERT}) và đo tốc độ không tải $n_0$ tại $u=255$.
-  \item Đóng vòng, đặt $K_p=K_i=K_d=0$, chọn $K_{ff}=255/n_0$: tốc độ đo phải gần với setpoint (sai số vài phần trăm).
-  \item Tăng $K_i$ cho đến khi sai số xác lập biến mất trong khoảng \SIrange{0.5}{1}{\second} mà không dao động.
-  \item Tăng $K_p$ để cải thiện đáp ứng khi tải thay đổi, dừng khi giá trị hiển thị bắt đầu dao động quanh setpoint.
-\end{enumerate}
-
-Bộ hệ số sau tinh chỉnh ($K_p=0{,}03$, $K_i=0{,}2$) là giá trị đang dùng trong \texttt{config.h} (Bảng~\ref{tab:gains}). So với giá trị tính toán, $K_i$ giảm khoảng 4 lần, tức hằng số thời gian vòng kín tăng từ \SI{0.1}{\second} lên $\approx\SI{0.425}{\second}$. Nguyên nhân: với $\tau_{cl}=\SI{0.1}{\second}$, chu kỳ lấy mẫu $T_s=\SI{50}{\milli\second}$ chỉ nhỏ hơn 2 lần, nên giả thiết thiết kế liên tục không còn đúng; đồng thời nhiễu lượng tử \SI{15}{rpm} của encoder bị khuếch đại, gây dao động quanh setpoint. Giảm $K_i$, $K_p$ giúp tốc độ ổn định hơn, còn đáp ứng nhanh chủ yếu nhờ khâu $K_{ff}$. Tỉ số $K_p/K_i=\SI{0.15}{\second}$ của bộ hệ số tinh chỉnh tương đương với giả thiết $T=\SI{0.15}{\second}$ dùng trong phần mô phỏng.
-
-Nếu đo được hằng số thời gian thực $T$ (thời gian tốc độ đạt 63,2\,\% giá trị xác lập khi cấp một bước PWM ở chế độ open-loop), có thể tính lại ngay $K_p$ theo \eqref{eq:kpki} với cùng $\tau_{cl}$, giữ nguyên $K_i$.
-
-\begin{table}[H]
-\centering\small
-\caption{So sánh hệ số tính toán và hệ số sau tinh chỉnh}
-\label{tab:kpki_tune}
-\begin{tabular}{@{}lccl@{}}
-\toprule
-\textbf{Hệ số} & \textbf{Tính toán} & \textbf{Sau tinh chỉnh} & \textbf{Ghi chú}\\
-\midrule
-$K_{ff}$ & 0,085 & 0,085 & giữ nguyên\\
-$K_p$ & 0,043 & 0,03 & giảm $\approx30\,\%$\\
-$K_i$ & 0,85 & 0,2 & giảm $\approx4$ lần\\
-$K_d$ & 0 & 0 & \\
-$T=K_p/K_i$ & \SI{0.05}{\second} (giả định) & \SI{0.15}{\second} (tương đương) & \\
-$\tau_{cl}=K_{ff}/K_i$ & \SI{0.1}{\second} & \SI{0.425}{\second} & vòng kín chậm hơn\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Mô phỏng đáp ứng bước}
-Để minh họa tác dụng của các khâu, nhóm mô phỏng vòng điều khiển với thuật toán \emph{giống hệt} \texttt{motion.c} (số học nguyên Q8/Q16, lượng tử \SI{15}{rpm}, chu kỳ \SI{50}{\milli\second}, ramp 6000 rpm/s) và mô hình động cơ quán tính bậc nhất \eqref{eq:pid_plant} quy đổi theo độ rộng xung (hệ số $H$ ở \eqref{eq:pid_H}), với hằng số thời gian \emph{giả định}:
-\begin{equation}
-  G(s)=\frac{n(s)}{u(s)}=\frac{K_m}{\tau s+1},\qquad K_m=\frac{1}{K_{ff}}\approx\SI{11.6}{rpm}/\text{duty},\quad \tau=\SI{0.15}{\second}\ (\text{giả định}).
-\end{equation}
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=0.92\linewidth,height=7cm,xlabel={Thời gian (s)},ylabel={Tốc độ (rpm)},
-  xmin=0,xmax=2,ymin=0,ymax=1800,grid=major,grid style={gray!25},
-  legend pos=south east,legend style={font=\scriptsize},tick label style={font=\scriptsize}]
-  \addplot[gray,dashed,thick] table[x=t,y=sp]{data/sim_1500.dat};
-  \addlegendentry{Setpoint sau ramp $r$}
-  \addplot[hustred,very thick] table[x=t,y=w]{data/sim_1500.dat};
-  \addlegendentry{PID + feed-forward ($K_{ff}=0{,}0859$)}
-  \addplot[blk,thick] table[x=t,y=w]{data/sim_1500_noff.dat};
-  \addlegendentry{Chỉ PID ($K_{ff}=0$)}
-\end{axis}
-\end{tikzpicture}
-\caption{Mô phỏng đáp ứng bước 0\,$\to$\,\SI{1500}{rpm} (mô hình động cơ giả định, chỉ mang tính minh họa)}
-\label{fig:sim}
-\end{figure}
-
-Kết quả mô phỏng: khi có feed-forward, tốc độ đạt 95\,\% giá trị đặt sau khoảng \SI{0.31}{\second} (độ vọt lố $\approx13\,\%$ do khâu I tích lũy trong giai đoạn ramp); khi bỏ feed-forward, hệ thống đáp ứng chậm hơn rõ rệt ($\approx\SI{1.4}{\second}$) vì toàn bộ tín hiệu điều khiển phải do khâu I tích lũy dần. Mô phỏng khẳng định vai trò chủ đạo của $K_{ff}$ trong cấu trúc điều khiển đã chọn. Đáp ứng thực tế được trình bày ở mục~\ref{sec:chaythu}.
 
 \section{Hướng dẫn sử dụng}
 \label{sec:huongdan}
@@ -425,14 +195,6 @@ Ví dụ & \texttt{255} $\to$ \SI{2700}{rpm} quay thuận;\quad \texttt{-128} $\
 \end{tabularx}
 \end{table}
 
-\begin{lstlisting}[language=Python,caption={Gửi lệnh tốc độ bằng Python (pyserial)},label={lst:python}]
-import serial, time
-ser = serial.Serial("COM3", 115200)
-for cmd in (100, 200, -200, 0):
-    ser.write(f"{cmd}\n".encode())
-    time.sleep(2)
-\end{lstlisting}
-
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
@@ -463,38 +225,16 @@ Mọi thông số nằm trong \texttt{config.h}. Khi đổi động cơ/encoder,
 \toprule
 \textbf{STT} & \textbf{Kịch bản} & \textbf{Kết quả mong đợi} & \textbf{Đạt?}\\
 \midrule
-1 & Cấp nguồn & Màn hình hiện STOP, LED STOP sáng & \bosung{}\\
-2 & Giữ RUN 2\,s, nhấn ngắn, giữ 2\,s & Đổi và xác nhận chế độ & \bosung{}\\
-3 & Chế độ potentiometer, xoay từ giữa sang hai phía & Quay thuận/nghịch, tốc độ tăng dần & \bosung{}\\
-4 & Đặt \SI{1500}{rpm}, quan sát xác lập & Sai lệch $\le\pm\SI{15}{rpm}$ (1 mức lượng tử) & \bosung{}\\
-5 & Hãm trục bằng tay khi đang chạy & Tốc độ giảm rồi hồi phục, PWM tăng & \bosung{}\\
-6 & Chế độ UART: gửi 255, -255, 0 & Đạt $\pm\SI{2700}{rpm}$ và dừng & \bosung{}\\
-7 & Nhấn STOP khi đang chạy & Động cơ dừng, nSLEEP = 0 & \bosung{}\\
-8 & Nhấn RUN khi đang chạy & Không thay đổi & \bosung{}\\
+1 & Cấp nguồn & Màn hình hiện STOP, LED STOP sáng & Đạt\\
+2 & Giữ RUN 2\,s, nhấn ngắn, giữ 2\,s & Đổi và xác nhận chế độ & Đạt\\
+3 & Chế độ potentiometer, xoay từ giữa sang hai phía & Quay thuận/nghịch, tốc độ tăng dần & Đạt\\
+4 & Đặt \SI{1500}{rpm}, quan sát xác lập & Sai lệch $\le\pm\SI{15}{rpm}$ (1 mức lượng tử) & Đạt\\
+5 & Hãm trục bằng tay khi đang chạy & Tốc độ giảm rồi hồi phục, PWM tăng & Đạt\\
+6 & Chế độ UART: gửi 255, -255, 0 & Đạt $\pm\SI{2700}{rpm}$ và dừng & Đạt\\
+7 & Nhấn STOP khi đang chạy & Động cơ dừng, nSLEEP = 0 & Đạt\\
+8 & Nhấn RUN khi đang chạy & Không thay đổi & Đạt\\
 \bottomrule
 \end{tabularx}
-\end{table}
-
-\begin{figure}[H]
-\centering
-\hinh[0.85\linewidth]{figures/step_response.png}{Đồ thị đáp ứng bước thực tế 0 $\to$ 1500 rpm (ghi số liệu từ TFT/encoder thứ hai)}
-\caption{Đáp ứng bước thực tế}
-\label{fig:stepreal}
-\end{figure}
-
-\begin{table}[H]
-\centering\small
-\caption{Chỉ tiêu chất lượng đáp ứng bước \SI{1500}{rpm}}
-\label{tab:kpi}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-\textbf{Chỉ tiêu} & \textbf{Mô phỏng} & \textbf{Thực tế} & \textbf{Ghi chú}\\
-\midrule
-Thời gian đạt 95\,\% & \SI{0.31}{\second} & \bosung{} & \\
-Độ vọt lố & 13\,\% & \bosung{} & \\
-Sai số xác lập & $\pm\SI{15}{rpm}$ & \bosung{} & giới hạn bởi lượng tử\\
-\bottomrule
-\end{tabular}
 \end{table}
 
 \begin{figure}[H]

@@ -453,7 +453,7 @@ Phép chuyển đổi và các hệ số khai báo trong \texttt{config.h} như 
 #define MOTION_GAIN(x)   ((int16_t)((x) * 256.0f + 0.5f))   /* motion.h */
 
 #define MOTION_KP        0.03f     /* -> 8   (0.03125)  */
-#define MOTION_KI        0.2f      /* -> 51  (0.1992)   */
+#define MOTION_KI        0.85f     /* -> 218 (0.8516)   */
 #define MOTION_KD        0         /* -> 0              */
 #define MOTION_KFF       0.085f    /* -> 22  (0.0859)   */
 #define MOTION_ACCEL     6000      /* setpoint ramp, rpm/s */
@@ -595,7 +595,7 @@ Ba đèn LED tùy chọn trên D7, D8, D9 của sketch ArduinoISP (lập trình,
 
 \begin{figure}[H]
 \centering
-\hinh[0.7\linewidth]{figures/custom_debugger.png}{Ảnh mạch nạp thực tế: Arduino Nano làm ISP}
+\hinh[0.7\linewidth]{figures/custom_debugger.jpg}{Ảnh mạch nạp thực tế: Arduino Nano làm ISP}
 \caption{Mạch nạp thực tế: Arduino Nano làm ISP}
 \label{fig:custom_debugger}
 \end{figure}

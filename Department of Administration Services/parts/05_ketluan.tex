@@ -34,7 +34,7 @@ Trong quá trình thiết kế và chạy thử, nhóm nhận thấy các hạn 
 \end{enumerate}
 
 \section{Hướng phát triển: \projpro}
-Từ kinh nghiệm thu được với \proj, nhóm đã thiết kế phiên bản nâng cấp \textbf{\projpro} -- bộ điều khiển động cơ DC chổi than một kênh có phản hồi encoder, đo dòng bằng shunt và giao tiếp CAN, hướng tới các ứng dụng robot và công nghiệp nhẹ. Phần cứng V1 (sơ đồ nguyên lý và mạch in) đã hoàn thành; firmware đang được phát triển và mới được kiểm tra trên mô phỏng PC, chưa chạy thử trên bo mạch thật. Bảng~\ref{tab:lite_vs_v1} so sánh hai phiên bản.
+Từ kinh nghiệm thu được với \proj, nhóm đã thiết kế phiên bản nâng cấp \textbf{\projpro} -- bộ điều khiển động cơ DC chổi than một kênh có phản hồi encoder, đo dòng bằng shunt và giao tiếp CAN, hướng tới các ứng dụng robot và công nghiệp nhẹ. Phần cứng V1 đã hoàn thành và về cơ bản đã chạy được động cơ thật (quay thuận, quay nghịch, dừng); bộ điều khiển chưa được hiệu chuẩn và kiểm chứng. Bảng~\ref{tab:lite_vs_v1} so sánh hai phiên bản.
 
 \begin{table}[H]
 \centering\small
@@ -57,13 +57,35 @@ Giao diện & Nút nhấn, LED, màn hình TFT & 4 LED trạng thái RUN/CAL/FAU
 Lưu cấu hình & Biên dịch lại \texttt{config.h} & \texttt{config.h} + lưu tham số vào Flash$^{*}$\\
 Firmware & Bare-metal, PlatformIO & STM32CubeMX + CMake + HAL (G4), mã ứng dụng tách riêng trong \texttt{App/}\\
 Nạp và gỡ lỗi & Arduino Nano làm ArduinoISP qua SPI (chỉ nạp) & SWD (header J6) với ST-Link: breakpoint, xem biến trực tiếp\\
-Trạng thái & Đã chế tạo và chạy thử & Phần cứng V1 hoàn thành; firmware đang phát triển, mới kiểm tra trên mô phỏng PC\\
+Trạng thái & Đã chế tạo và chạy thử & Về cơ bản đã chạy được động cơ; bộ điều khiển chưa hiệu chuẩn\\
 \bottomrule
 \end{tabularx}
 \par\smallskip
 \raggedright\footnotesize $^{*}$\,Chức năng đã viết hoặc đang lên kế hoạch, chưa kiểm chứng trên bo mạch thật.
 \end{table}
 
-Các bước tiếp theo của \projpro{} gồm: chạy thử bo mạch thật, hiệu chuẩn mạch đo dòng, tinh chỉnh PID trên động cơ thực và hoàn thiện lớp ứng dụng (CLI, giao thức CAN, lưu tham số vào Flash).
+Hình~\ref{fig:unidrive_v1} là bo mạch \projpro{} đã lắp ráp, đặt trong vỏ hộp có tai bắt vít. Các phần chính gồm: (1) đầu nối 12 chân cho nguồn, động cơ, encoder và CAN; (2) cầu H MOSFET dưới tản nhiệt; (3) gate driver DRV8701P; (4) shunt đo dòng \SI{5}{\milli\ohm}; (5) vi điều khiển STM32G431KBU6; (6) transceiver CAN TJA1051T/3; (7) bốn LED trạng thái.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0] (img) at (0,0) {\hinh[0.85\linewidth]{figures/UNIDRIVE_V1.jpg}{Ảnh bo mạch UNIDRIVE V1}};
+  \begin{scope}[x={(img.south east)},y={(img.north west)},
+    so/.style={circle,draw=white,thick,fill=hustred,text=white,font=\footnotesize\bfseries,inner sep=1.5pt,minimum size=5mm},
+    ld/.style={white,line width=1.8pt},lr/.style={hustred,line width=0.9pt,-{Circle[length=1.2mm]}}]
+    \draw[ld] (0.684,0.740) -- (0.684,0.652); \draw[lr] (0.684,0.740) -- (0.684,0.652); \node[so] at (0.684,0.740) {1};
+    \draw[ld] (0.547,0.740) -- (0.566,0.486); \draw[lr] (0.547,0.740) -- (0.566,0.486); \node[so] at (0.547,0.740) {2};
+    \draw[ld] (0.508,0.089) -- (0.572,0.300); \draw[lr] (0.508,0.089) -- (0.572,0.300); \node[so] at (0.508,0.089) {3};
+    \draw[ld] (0.615,0.082) -- (0.592,0.336); \draw[lr] (0.615,0.082) -- (0.592,0.336); \node[so] at (0.615,0.082) {4};
+    \draw[ld] (0.723,0.069) -- (0.692,0.284); \draw[lr] (0.723,0.069) -- (0.692,0.284); \node[so] at (0.723,0.069) {5};
+    \draw[ld] (0.918,0.518) -- (0.738,0.385); \draw[lr] (0.918,0.518) -- (0.738,0.385); \node[so] at (0.918,0.518) {6};
+    \draw[ld] (0.928,0.323) -- (0.780,0.336); \draw[lr] (0.928,0.323) -- (0.780,0.336); \node[so] at (0.928,0.323) {7};
+  \end{scope}
+\end{tikzpicture}
+\caption{Bo mạch \projpro{} trong vỏ hộp}
+\label{fig:unidrive_v1}
+\end{figure}
+
+Các bước tiếp theo của \projpro{} gồm: hiệu chuẩn mạch đo dòng, tinh chỉnh và kiểm chứng PID trên động cơ thực và hoàn thiện lớp ứng dụng (CLI, giao thức CAN, lưu tham số vào Flash).
 
 Cách tổ chức cấu hình tập trung trong \texttt{config.h} và việc phân lớp firmware của \proj{} được giữ lại trong \projpro{} (các lớp \texttt{bsp}, \texttt{sensor}, \texttt{control}, \texttt{app}), và bộ điều khiển PID được chuyển từ \proj{} sang. Lớp driver được viết lại hoàn toàn trên STM32 HAL. Đây cũng chính là ý nghĩa của tên gọi ``UniDrive'' -- một nền tảng điều khiển động cơ thống nhất, có thể mở rộng theo từng phiên bản.

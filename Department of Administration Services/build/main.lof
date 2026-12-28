@@ -21,31 +21,36 @@
 \contentsline {figure}{\numberline {2.17}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Layout mạch in \textsc {UniDrive Lite}}}{20}{figure.caption.40}%
 \contentsline {figure}{\numberline {2.18}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Kiểm tra bộ tệp sản xuất trên Gerber Viewer}}{21}{figure.caption.41}%
 \contentsline {figure}{\numberline {2.19}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Các dụng cụ dùng để hàn linh kiện}}{22}{figure.caption.43}%
-\contentsline {figure}{\numberline {2.20}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hệ thống \textsc {UniDrive Lite}{} sau khi lắp ráp hoàn chỉnh}}{22}{figure.caption.44}%
+\contentsline {figure}{\numberline {2.20}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hệ thống \textsc {UniDrive Lite}{} sau khi lắp ráp hoàn chỉnh}}{23}{figure.caption.44}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Phân lớp firmware \textsc {UniDrive Lite}}}{24}{figure.caption.45}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Trạng thái của \textsc {UniDrive Lite}}}{26}{figure.caption.48}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Lưu đồ vòng lặp chính}}{28}{figure.caption.50}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sơ đồ khối firmware -- luồng dữ liệu vòng điều khiển}}{28}{figure.caption.51}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Giản đồ thời gian của software PWM trên Timer2}}{29}{figure.caption.52}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hoạt động của bộ lọc encoder với $N=4$}}{32}{figure.caption.54}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Kết nối Arduino Nano làm mạch nạp ISP}}{37}{figure.caption.56}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Mạch nạp thực tế: Arduino Nano làm ISP}}{38}{figure.caption.57}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Phân lớp firmware \textsc {UniDrive Lite}}}{25}{figure.caption.46}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Trạng thái của \textsc {UniDrive Lite}}}{27}{figure.caption.49}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Lưu đồ vòng lặp chính}}{29}{figure.caption.51}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Sơ đồ khối firmware -- luồng dữ liệu vòng điều khiển}}{29}{figure.caption.52}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Giản đồ thời gian của software PWM trên Timer2}}{30}{figure.caption.53}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hoạt động của bộ lọc encoder với $N=4$}}{33}{figure.caption.55}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Kết nối Arduino Nano làm mạch nạp ISP}}{38}{figure.caption.57}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Mạch nạp thực tế: Arduino Nano làm ISP}}{39}{figure.caption.58}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tín hiệu PWM tại IN1/IN2 của DRV8220}}{41}{figure.caption.59}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Dạng sóng quadrature encoder lý tưởng và 4 trạng thái (A,B) trong một chu kỳ}}{41}{figure.caption.60}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tín hiệu encoder đo thực tế}}{42}{figure.caption.61}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Đo ripple nguồn và tín hiệu UART}}{42}{figure.caption.62}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Mô phỏng đáp ứng bước 0\,$\to $\,\SI {1500}{rpm} (mô hình động cơ giả định, chỉ mang tính minh họa)}}{50}{figure.caption.78}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Bố cục màn hình TFT (minh họa)}}{52}{figure.caption.80}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Đáp ứng bước thực tế}}{53}{figure.caption.82}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hệ thống \textsc {UniDrive Lite}{} khi chạy thử}}{53}{figure.caption.84}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Vòng điều khiển tốc độ của \textsc {UniDrive Lite}{} (xanh: firmware; cam: phần cứng)}}{41}{figure.caption.59}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Mô phỏng đáp ứng bước 0\,$\to $\,\SI {1500}{rpm} (mô hình động cơ giả định, chỉ mang tính minh họa)}}{49}{figure.caption.74}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Khắc phục lỗi chân OE bằng solder bridge trên ATmega88PA (U2)}}{55}{figure.caption.85}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Trình tự lắp ráp, đo kiểm và chạy thử \textsc {UniDrive Lite}}}{50}{figure.caption.75}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Bàn đo kiểm của nhóm}}{50}{figure.caption.76}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tín hiệu PWM tại IN1/IN2 của DRV8220}}{52}{figure.caption.79}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Dạng sóng quadrature encoder lý tưởng và 4 trạng thái (A,B) trong một chu kỳ}}{53}{figure.caption.80}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Tín hiệu encoder đo thực tế}}{53}{figure.caption.81}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Đo ripple nguồn và tín hiệu UART}}{54}{figure.caption.82}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Bố cục màn hình TFT (minh họa)}}{55}{figure.caption.84}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hệ thống \textsc {UniDrive Lite}{} khi chạy thử}}{56}{figure.caption.86}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Khắc phục lỗi chân OE bằng solder bridge trên ATmega88PA (U2)}}{58}{figure.caption.87}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Bo mạch \textsc {UniDrive V1}{} trong vỏ hộp}}{60}{figure.caption.89}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {A.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces QR code dẫn đến các kho GitHub của nhóm thực hiện}}{61}{figure.caption.90}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {D.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Layout lớp trên (F.Cu) -- kích thước đầy đủ}}{63}{figure.caption.87}%
-\contentsline {figure}{\numberline {D.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Layout lớp dưới (B.Cu) -- kích thước đầy đủ}}{64}{figure.caption.88}%
+\contentsline {figure}{\numberline {D.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Layout lớp trên (F.Cu) -- kích thước đầy đủ}}{65}{figure.caption.91}%
+\contentsline {figure}{\numberline {D.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Layout lớp dưới (B.Cu) -- kích thước đầy đủ}}{66}{figure.caption.92}%
 \addvspace {10\p@ }

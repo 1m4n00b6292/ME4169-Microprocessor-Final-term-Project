@@ -1,0 +1,92 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Tính toán bộ điều khiển}{41}{chapter.4}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:dieukhien}{{4}{41}{Tính toán bộ điều khiển}{chapter.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Vòng điều khiển tốc độ của \textsc  {UniDrive Lite}{} (xanh: firmware; cam: phần cứng)}}{41}{figure.caption.59}\protected@file@percent }
+\newlabel{fig:vongkin}{{4.1}{41}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Vòng điều khiển tốc độ của \proj {} (xanh: firmware; cam: phần cứng)}{figure.caption.59}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Tính toán encoder}{42}{section.4.1}\protected@file@percent }
+\newlabel{sec:encoder}{{4.1}{42}{Tính toán encoder}{section.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.1}Độ phân giải và công thức tính tốc độ}{42}{subsection.4.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.2}Tần số tín hiệu và giới hạn tốc độ}{42}{subsection.4.1.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Thông số encoder theo tốc độ ($PPR=20$, $T_w=\SI {50}{\milli \second }$)}}{42}{table.caption.60}\protected@file@percent }
+\newlabel{tab:encoder}{{4.1}{42}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Thông số encoder theo tốc độ ($PPR=20$, $T_w=\SI {50}{\milli \second }$)}{table.caption.60}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}Tính toán vòng điều khiển PID}{43}{section.4.2}\protected@file@percent }
+\newlabel{sec:pid}{{4.2}{43}{Tính toán vòng điều khiển PID}{section.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}Mô hình hoá đối tượng điều khiển}{43}{subsection.4.2.1}\protected@file@percent }
+\newlabel{subsec:plant}{{4.2.1}{43}{Mô hình hoá đối tượng điều khiển}{subsection.4.2.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Phương trình phần điện.}{43}{paragraph*.61}\protected@file@percent }
+\newlabel{eq:pid_elec}{{4.8}{43}{Phương trình phần điện}{equation.4.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Phương trình phần cơ.}{43}{paragraph*.62}\protected@file@percent }
+\newlabel{eq:pid_mech}{{4.9}{43}{Phương trình phần cơ}{equation.4.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{Hàm truyền.}{43}{paragraph*.63}\protected@file@percent }
+\newlabel{eq:pid_plant}{{4.12}{44}{Hàm truyền}{equation.4.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{Quan hệ PWM -- tốc độ.}{44}{paragraph*.64}\protected@file@percent }
+\newlabel{eq:pid_H}{{4.13}{44}{Quan hệ PWM -- tốc độ}{equation.4.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.2}Tính hệ số truyền thẳng $K_{ff}$}{44}{subsection.4.2.2}\protected@file@percent }
+\newlabel{subsec:kff}{{4.2.2}{44}{Tính hệ số truyền thẳng $K_{ff}$}{subsection.4.2.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.3}Tính toán $K_p$, $K_i$}{44}{subsection.4.2.3}\protected@file@percent }
+\newlabel{subsec:kpki_calc}{{4.2.3}{44}{Tính toán $K_p$, $K_i$}{subsection.4.2.3}{}}
+\newlabel{eq:kpki}{{4.20}{45}{Tính toán $K_p$, $K_i$}{equation.4.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hệ số $K_p$, $K_i$ tính toán theo phương pháp triệt tiêu cực -- không}}{45}{table.caption.65}\protected@file@percent }
+\newlabel{tab:kpki_calc}{{4.2}{45}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Hệ số $K_p$, $K_i$ tính toán theo phương pháp triệt tiêu cực -- không}{table.caption.65}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.4}Cấu trúc bộ điều khiển}{46}{subsection.4.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.5}Biểu diễn dấu phẩy tĩnh Q8}{46}{subsection.4.2.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Hệ số PID trong \texttt  {config.h} và giá trị dấu phẩy tĩnh thực tế}}{46}{table.caption.66}\protected@file@percent }
+\newlabel{tab:gains}{{4.3}{46}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Hệ số PID trong \texttt {config.h} và giá trị dấu phẩy tĩnh thực tế}{table.caption.66}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.6}Ý nghĩa và cách chọn các hệ số}{47}{subsection.4.2.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Feed-forward $K_{ff}$.}{47}{paragraph*.67}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Khâu tỉ lệ $K_p$.}{47}{paragraph*.68}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Khâu tích phân $K_i$.}{47}{paragraph*.69}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Khâu vi phân $K_d=0$.}{47}{paragraph*.70}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Anti-windup.}{47}{paragraph*.71}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Setpoint ramp.}{47}{paragraph*.72}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.7}Tinh chỉnh $K_p$, $K_i$ thực nghiệm}{47}{subsection.4.2.7}\protected@file@percent }
+\newlabel{subsec:kpki_tune}{{4.2.7}{47}{Tinh chỉnh $K_p$, $K_i$ thực nghiệm}{subsection.4.2.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces So sánh hệ số tính toán và hệ số sau tinh chỉnh}}{48}{table.caption.73}\protected@file@percent }
+\newlabel{tab:kpki_tune}{{4.4}{48}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces So sánh hệ số tính toán và hệ số sau tinh chỉnh}{table.caption.73}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.8}Mô phỏng đáp ứng bước}{48}{subsection.4.2.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces \xpg@aux {}{vietnamese}\ignorespaces Mô phỏng đáp ứng bước 0\,$\to $\,\SI {1500}{rpm} (mô hình động cơ giả định, chỉ mang tính minh họa)}}{49}{figure.caption.74}\protected@file@percent }
+\newlabel{fig:sim}{{4.2}{49}{\texorpdfstring {\xpg@aux {\xpg@current@opts }{\languagename }}{}\ignorespaces Mô phỏng đáp ứng bước 0\,$\to $\,\SI {1500}{rpm} (mô hình động cơ giả định, chỉ mang tính minh họa)}{figure.caption.74}{}}
+\@setckpt{parts/03b_dieukhien}{
+\setcounter{page}{50}
+\setcounter{equation}{28}
+\setcounter{enumi}{4}
+\setcounter{enumii}{0}
+\setcounter{enumiii}{0}
+\setcounter{enumiv}{0}
+\setcounter{footnote}{0}
+\setcounter{mpfootnote}{0}
+\setcounter{part}{0}
+\setcounter{chapter}{4}
+\setcounter{section}{2}
+\setcounter{subsection}{8}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{figure}{2}
+\setcounter{table}{4}
+\setcounter{lofdepth}{1}
+\setcounter{lotdepth}{1}
+\setcounter{parentequation}{0}
+\setcounter{float@type}{16}
+\setcounter{caption@flags}{2}
+\setcounter{continuedfloat}{0}
+\setcounter{subfigure}{0}
+\setcounter{subtable}{0}
+\setcounter{LT@tables}{2}
+\setcounter{LT@chunks}{4}
+\setcounter{nlinenum}{0}
+\setcounter{AM@survey}{0}
+\setcounter{tcbbreakpart}{1}
+\setcounter{tcblayer}{0}
+\setcounter{tcolorbox@number}{3}
+\setcounter{lstnumber}{9}
+\setcounter{section@level}{0}
+\setcounter{Item}{28}
+\setcounter{Hfootnote}{0}
+\setcounter{Hy@AnnotLevel}{0}
+\setcounter{bookmark@seq@number}{0}
+\setcounter{lstlisting}{0}
+}

@@ -65,7 +65,7 @@
 \newcommand{\bosung}[1]{\textcolor{red}{\textbf{[Cần bổ sung: #1]}}}
 % Chèn hình nếu có, nếu chưa có thì vẽ khung giữ chỗ
 \newcommand{\hinh}[3][0.85\linewidth]{%
-  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{%
+  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{\typeout{No file #2.}%
     \fbox{\parbox[c][5cm][c]{#1}{\centering\color{red}\textbf{Chèn hình:}\\ \texttt{\detokenize{#2}}\\[2pt]\small #3}}}}
 
 % Khung "ghi chú kỹ thuật"
@@ -118,6 +118,7 @@
 \listoffigures
 \addcontentsline{toc}{chapter}{Danh mục hình vẽ}
 \clearpage
+\setlength{\cftbeforetabskip}{-1.3pt}% giữ danh sách bảng trong một trang
 \listoftables
 \addcontentsline{toc}{chapter}{Danh mục bảng biểu}
 \clearpage
@@ -134,6 +135,7 @@
 \include{parts/01_gioithieu}
 \include{parts/02_thietke}
 \include{parts/03_firmware}
+\include{parts/03b_dieukhien}
 \include{parts/04_lapdat}
 \include{parts/05_ketluan}
 

@@ -1,10 +1,10 @@
 \contentsline {chapter}{Lời nói đầu}{i}{chapter*.1}%
-\contentsline {chapter}{Lời cảm ơn}{iii}{chapter*.2}%
+\contentsline {chapter}{Lời cảm ơn}{ii}{chapter*.2}%
 \xpg@aux {}{vietnamese}
-\contentsline {chapter}{Danh mục hình vẽ}{viii}{chapter*.2}%
-\contentsline {chapter}{Danh mục bảng biểu}{x}{chapter*.2}%
-\contentsline {chapter}{Danh mục thuật ngữ và từ viết tắt}{xi}{chapter*.3}%
-\contentsline {chapter}{Đề bài học phần}{xvi}{figure.caption.4}%
+\contentsline {chapter}{Danh mục hình vẽ}{vii}{chapter*.2}%
+\contentsline {chapter}{Danh mục bảng biểu}{viii}{chapter*.2}%
+\contentsline {chapter}{Danh mục thuật ngữ và từ viết tắt}{ix}{chapter*.3}%
+\contentsline {chapter}{Đề bài học phần}{xiv}{figure.caption.4}%
 \contentsline {chapter}{\numberline {1}Giới thiệu}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Điều khiển động cơ DC trong đời sống và công nghiệp}{1}{section.1.1}%
 \contentsline {subsection}{\numberline {1.1.1}Động cơ DC và nhu cầu điều khiển tốc độ}{1}{subsection.1.1.1}%
@@ -44,66 +44,67 @@
 \contentsline {subsection}{\numberline {2.4.3}Đi dây (routing)}{20}{subsection.2.4.3}%
 \contentsline {subsection}{\numberline {2.4.4}Kiểm tra và xuất tệp sản xuất}{20}{subsection.2.4.4}%
 \contentsline {subsubsection}{\numberline {2.4.4.1}Dụng cụ hàn linh kiện}{21}{subsubsection.2.4.4.1}%
-\contentsline {chapter}{\numberline {3}Cấu trúc firmware}{23}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Nguyên tắc thiết kế}{23}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Phân lớp firmware (firmware stack-up)}{23}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Tài nguyên phần cứng và interrupt}{25}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Logic hoạt động}{25}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Trạng thái}{25}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Phát hiện nhấn ngắn và nhấn giữ}{26}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Vòng lặp chính (super-loop)}{27}{subsection.3.4.3}%
-\contentsline {section}{\numberline {3.5}Sơ đồ khối firmware và luồng dữ liệu}{28}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Các thuật toán chính}{29}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Software PWM trên Timer2}{29}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Giải mã encoder bằng bảng tra}{31}{subsection.3.6.2}%
-\contentsline {subsection}{\numberline {3.6.3}Bộ lọc nhiễu encoder kiểu STM32}{31}{subsection.3.6.3}%
-\contentsline {subsection}{\numberline {3.6.4}Bộ điều khiển PID dấu phẩy tĩnh}{33}{subsection.3.6.4}%
-\contentsline {subsection}{\numberline {3.6.5}Nhận lệnh UART}{35}{subsection.3.6.5}%
-\contentsline {section}{\numberline {3.7}Nạp chương trình và gỡ lỗi với PlatformIO}{36}{section.3.7}%
-\contentsline {subsection}{\numberline {3.7.1}Môi trường phát triển}{36}{subsection.3.7.1}%
-\contentsline {subsection}{\numberline {3.7.2}Mạch nạp: Arduino Nano làm ISP qua SPI}{37}{subsection.3.7.2}%
-\contentsline {subsection}{\numberline {3.7.3}Quy trình build -- nạp -- gỡ lỗi}{38}{subsection.3.7.3}%
-\contentsline {chapter}{\numberline {4}Lắp ráp, đo kiểm và vận hành}{40}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Lắp ráp bo mạch}{40}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Đo tín hiệu bằng máy hiện sóng}{40}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Tín hiệu PWM điều khiển cầu H}{41}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Tín hiệu encoder}{41}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Các tín hiệu khác}{42}{subsection.4.2.3}%
-\contentsline {section}{\numberline {4.3}Tính toán encoder}{43}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Độ phân giải và công thức tính tốc độ}{43}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Tần số tín hiệu và giới hạn tốc độ}{43}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Kiểm chứng phép đo tốc độ}{44}{subsection.4.3.3}%
-\contentsline {section}{\numberline {4.4}Tính toán vòng điều khiển PID}{44}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Mô hình hoá đối tượng điều khiển}{44}{subsection.4.4.1}%
-\contentsline {paragraph}{Phương trình phần điện.}{44}{paragraph*.65}%
-\contentsline {paragraph}{Phương trình phần cơ.}{44}{paragraph*.66}%
-\contentsline {paragraph}{Hàm truyền.}{45}{paragraph*.67}%
-\contentsline {paragraph}{Quan hệ PWM -- tốc độ.}{45}{paragraph*.68}%
-\contentsline {subsection}{\numberline {4.4.2}Tính hệ số truyền thẳng $K_{ff}$}{45}{subsection.4.4.2}%
-\contentsline {subsection}{\numberline {4.4.3}Tính toán $K_p$, $K_i$}{46}{subsection.4.4.3}%
-\contentsline {subsection}{\numberline {4.4.4}Cấu trúc bộ điều khiển}{47}{subsection.4.4.4}%
-\contentsline {subsection}{\numberline {4.4.5}Biểu diễn dấu phẩy tĩnh Q8}{47}{subsection.4.4.5}%
-\contentsline {subsection}{\numberline {4.4.6}Ý nghĩa và cách chọn các hệ số}{48}{subsection.4.4.6}%
-\contentsline {paragraph}{Feed-forward $K_{ff}$.}{48}{paragraph*.71}%
-\contentsline {paragraph}{Khâu tỉ lệ $K_p$.}{48}{paragraph*.72}%
-\contentsline {paragraph}{Khâu tích phân $K_i$.}{48}{paragraph*.73}%
-\contentsline {paragraph}{Khâu vi phân $K_d=0$.}{48}{paragraph*.74}%
-\contentsline {paragraph}{Anti-windup.}{48}{paragraph*.75}%
-\contentsline {paragraph}{Setpoint ramp.}{49}{paragraph*.76}%
-\contentsline {subsection}{\numberline {4.4.7}Tinh chỉnh $K_p$, $K_i$ thực nghiệm}{49}{subsection.4.4.7}%
-\contentsline {subsection}{\numberline {4.4.8}Mô phỏng đáp ứng bước}{50}{subsection.4.4.8}%
-\contentsline {section}{\numberline {4.5}Hướng dẫn sử dụng}{50}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Kết nối}{50}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Chọn chế độ}{51}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {4.5.3}Vận hành}{51}{subsection.4.5.3}%
-\contentsline {subsection}{\numberline {4.5.4}Tùy biến cho động cơ khác}{52}{subsection.4.5.4}%
-\contentsline {section}{\numberline {4.6}Chạy thử thực tế}{52}{section.4.6}%
-\contentsline {chapter}{\numberline {5}Kết luận và hướng phát triển}{54}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Tổng kết}{54}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Hạn chế}{54}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Hướng phát triển: \textsc {UniDrive V1}}{55}{section.5.3}%
-\contentsline {chapter}{\numberline {A}Mã nguồn firmware}{58}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Schematic}{59}{appendix.B}%
-\contentsline {chapter}{\numberline {C}Danh sách linh kiện đầy đủ (BOM)}{61}{appendix.C}%
-\contentsline {chapter}{\numberline {D}Layout mạch in}{63}{appendix.D}%
-\contentsline {chapter}{\numberline {E}Tài liệu tham khảo}{65}{appendix.E}%
+\contentsline {subsection}{\numberline {2.4.5}Đối chiếu với yêu cầu thiết kế}{23}{subsection.2.4.5}%
+\contentsline {chapter}{\numberline {3}Cấu trúc firmware}{24}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Nguyên tắc thiết kế}{24}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Phân lớp firmware (firmware stack-up)}{24}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Tài nguyên phần cứng và interrupt}{26}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Logic hoạt động}{26}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Trạng thái}{26}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Phát hiện nhấn ngắn và nhấn giữ}{27}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Vòng lặp chính (super-loop)}{28}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Sơ đồ khối firmware và luồng dữ liệu}{29}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Các thuật toán chính}{30}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Software PWM trên Timer2}{30}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Giải mã encoder bằng bảng tra}{32}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Bộ lọc nhiễu encoder kiểu STM32}{32}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Bộ điều khiển PID dấu phẩy tĩnh}{34}{subsection.3.6.4}%
+\contentsline {subsection}{\numberline {3.6.5}Nhận lệnh UART}{36}{subsection.3.6.5}%
+\contentsline {section}{\numberline {3.7}Nạp chương trình và gỡ lỗi với PlatformIO}{37}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Môi trường phát triển}{37}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Mạch nạp: Arduino Nano làm ISP qua SPI}{38}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Quy trình build -- nạp -- gỡ lỗi}{40}{subsection.3.7.3}%
+\contentsline {chapter}{\numberline {4}Tính toán bộ điều khiển}{41}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Tính toán encoder}{42}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Độ phân giải và công thức tính tốc độ}{42}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Tần số tín hiệu và giới hạn tốc độ}{42}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Tính toán vòng điều khiển PID}{43}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Mô hình hoá đối tượng điều khiển}{43}{subsection.4.2.1}%
+\contentsline {paragraph}{Phương trình phần điện.}{43}{paragraph*.61}%
+\contentsline {paragraph}{Phương trình phần cơ.}{43}{paragraph*.62}%
+\contentsline {paragraph}{Hàm truyền.}{43}{paragraph*.63}%
+\contentsline {paragraph}{Quan hệ PWM -- tốc độ.}{44}{paragraph*.64}%
+\contentsline {subsection}{\numberline {4.2.2}Tính hệ số truyền thẳng $K_{ff}$}{44}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Tính toán $K_p$, $K_i$}{44}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Cấu trúc bộ điều khiển}{46}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Biểu diễn dấu phẩy tĩnh Q8}{46}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Ý nghĩa và cách chọn các hệ số}{47}{subsection.4.2.6}%
+\contentsline {paragraph}{Feed-forward $K_{ff}$.}{47}{paragraph*.67}%
+\contentsline {paragraph}{Khâu tỉ lệ $K_p$.}{47}{paragraph*.68}%
+\contentsline {paragraph}{Khâu tích phân $K_i$.}{47}{paragraph*.69}%
+\contentsline {paragraph}{Khâu vi phân $K_d=0$.}{47}{paragraph*.70}%
+\contentsline {paragraph}{Anti-windup.}{47}{paragraph*.71}%
+\contentsline {paragraph}{Setpoint ramp.}{47}{paragraph*.72}%
+\contentsline {subsection}{\numberline {4.2.7}Tinh chỉnh $K_p$, $K_i$ thực nghiệm}{47}{subsection.4.2.7}%
+\contentsline {subsection}{\numberline {4.2.8}Mô phỏng đáp ứng bước}{48}{subsection.4.2.8}%
+\contentsline {chapter}{\numberline {5}Lắp ráp, đo kiểm và vận hành}{50}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Lắp ráp bo mạch}{51}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Đo tín hiệu bằng máy hiện sóng}{52}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Tín hiệu PWM điều khiển cầu H}{52}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Tín hiệu encoder}{52}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Các tín hiệu khác}{53}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Hướng dẫn sử dụng}{54}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Kết nối}{54}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Chọn chế độ}{54}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Vận hành}{54}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Tùy biến cho động cơ khác}{55}{subsection.5.3.4}%
+\contentsline {section}{\numberline {5.4}Chạy thử thực tế}{56}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Kết luận và hướng phát triển}{57}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Tổng kết}{57}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Hạn chế}{57}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Hướng phát triển: \textsc {UniDrive V1}}{58}{section.6.3}%
+\contentsline {chapter}{\numberline {A}Mã nguồn firmware}{61}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Schematic}{62}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Danh sách linh kiện đầy đủ (BOM)}{63}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Layout mạch in}{65}{appendix.D}%
+\contentsline {chapter}{\numberline {E}Tài liệu tham khảo}{67}{appendix.E}%

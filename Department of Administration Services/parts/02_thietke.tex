@@ -356,19 +356,19 @@ Sau khi nhận bo mạch trần, linh kiện được hàn thủ công tại ch�
 \centering\small
 \caption{Dụng cụ hàn và lắp ráp linh kiện}
 \label{tab:solder_equipment}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
+\begin{tabularx}{\linewidth}{@{}clX@{}}
 \toprule
-\textbf{Dụng cụ} & \textbf{Công dụng} \\
+\textbf{Số} & \textbf{Dụng cụ} & \textbf{Công dụng} \\
 \midrule
-Kem hàn Relife RL-403S & Kem hàn dạng ống tiêm 10\,cc, nhiệt độ nóng chảy \SI{183}{\celsius}; được bơm trực tiếp lên từng pad SMD trước khi đặt linh kiện. \\
+1 & Kem hàn Relife RL-403S & Kem hàn dạng ống tiêm 10\,cc, nhiệt độ nóng chảy \SI{183}{\celsius}; được bơm trực tiếp lên từng pad SMD trước khi đặt linh kiện. \\
 \addlinespace
-Súng bơm kem hàn Relife RL-062A & Gắn với ống kem hàn RL-403S, giúp định lượng và đưa kem hàn lên pad chính xác, đều tay. \\
+2 & Súng bơm kem hàn Relife RL-062A & Gắn với ống kem hàn RL-403S, giúp định lượng và đưa kem hàn lên pad chính xác, đều tay. \\
 \addlinespace
-Trạm khò hàn AIFEN 868D & Thổi khí nóng để nung chảy kem hàn (reflow) cho các linh kiện SMD như IC, điện trở, tụ điện; đồng thời dùng để tháo linh kiện khi cần sửa. \\
+3 & Trạm khò hàn AIFEN 868D & Thổi khí nóng để nung chảy kem hàn (reflow) cho các linh kiện SMD như IC, điện trở, tụ điện; đồng thời dùng để tháo linh kiện khi cần sửa. \\
 \addlinespace
-Trạm hàn SUNSHINE S3 & Mỏ hàn dùng để hàn linh kiện xuyên lỗ (header, domino, đầu nối), sửa mối hàn thiếu thiếc hoặc bị dính chân (bridge). \\
+4 & Trạm hàn SUNSHINE S3 & Mỏ hàn dùng để hàn linh kiện xuyên lỗ (header, domino, đầu nối), sửa mối hàn thiếu thiếc hoặc bị dính chân (bridge). \\
 \addlinespace
-Nhíp Relife SA-11 & Gắp, đặt và căn chỉnh linh kiện SMD lên vị trí trước và trong khi khò. \\
+5 & Nhíp Relife SA-11 & Gắp, đặt và căn chỉnh linh kiện SMD lên vị trí trước và trong khi khò. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -377,8 +377,19 @@ Quy trình hàn được thực hiện theo thứ tự: (1) bơm kem hàn lên c
 
 \begin{figure}[H]
 \centering
-\hinh[0.8\linewidth]{figures/solder_equipment.png}{Ảnh các dụng cụ hàn linh kiện}
-\caption{Các dụng cụ dùng để hàn linh kiện}
+\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0] (img) at (0,0) {\hinh[0.8\linewidth]{figures/solder_equipment.jpg}{Ảnh các dụng cụ hàn linh kiện}};
+  \begin{scope}[x={(img.south east)},y={(img.north west)},
+    so/.style={circle,draw=white,thick,fill=hustred,text=white,font=\footnotesize\bfseries,inner sep=1.5pt,minimum size=5mm}]
+    \node[so] at (0.503,0.225) {1};
+    \node[so] at (0.545,0.385) {2};
+    \node[so] at (0.485,0.770) {3};
+    \node[so] at (0.320,0.690) {4};
+    \node[so] at (0.645,0.225) {5};
+    \node[so] at (0.140,0.400) {6};
+  \end{scope}
+\end{tikzpicture}
+\caption[Các dụng cụ dùng để hàn linh kiện]{Dụng cụ hàn linh kiện: (1)--(5) xem Bảng~\ref{tab:solder_equipment}, (6) đồng hồ OWON D35T}
 \label{fig:solder_equipment}
 \end{figure}
 
@@ -389,11 +400,35 @@ Sau đó, nhóm tiến hành lắp ráp hoàn thiện:
   \item \textbf{Màn hình}: cắm vào header J2 và cố định lên bo mạch bằng các cọc đồng M3 dài \SI{10}{\milli\metre}.
   \item \textbf{Động cơ}: dây động cơ nguyên bản dùng cổng kết nối có bước chân \SI{1.27}{\milli\metre}, không tương thích với đầu nối trên bo. Nhóm đã cắt bỏ đầu nối cũ và tự bấm cos để cắm được vào cổng XH bước chân \SI{2.54}{\milli\metre} trên mạch.
 \end{itemize}
-Bo mạch sau khi lắp ráp hoàn chỉnh được thể hiện ở Hình~\ref{fig:fullassem}.
+Bo mạch sau khi lắp ráp hoàn chỉnh được thể hiện ở Hình~\ref{fig:fullassem}. Ảnh chụp khi chưa cắm màn hình TFT, nên có thể thấy rõ các linh kiện nằm bên dưới: khối nguồn ở cạnh trái, vi điều khiển ở trung tâm, cầu H ở góc trên bên phải và các nút nhấn, chiết áp ở cạnh dưới.
 
 \begin{figure}[H]
 \centering
-\hinh[0.8\linewidth]{figures/fullassem.png}{Ảnh hệ thống sau khi lắp ráp hoàn chỉnh}
+\hinh[0.8\linewidth]{figures/fullassem.jpg}{Ảnh hệ thống sau khi lắp ráp hoàn chỉnh}
 \caption{Hệ thống \proj{} sau khi lắp ráp hoàn chỉnh}
 \label{fig:fullassem}
 \end{figure}
+
+\subsection{Đối chiếu với yêu cầu thiết kế}
+\label{subsec:doichieu}
+Bảng~\ref{tab:doichieu} đối chiếu bo mạch hoàn chỉnh với các yêu cầu R1--R8 đặt ra ở đầu chương và chỉ ra phần trình bày kết quả tương ứng.
+
+\begin{table}[H]
+\centering\small
+\caption{Đối chiếu phần cứng \proj{} với các yêu cầu thiết kế}
+\label{tab:doichieu}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+ & \textbf{Yêu cầu} & \textbf{Giải pháp trên bo mạch} & \textbf{Kết quả}\\
+\midrule
+R1 & Một nguồn \SI{12}{\volt} & J1 cấp cầu H; buck U1 tạo +5V, LDO U3 tạo +3.3V & Bảng~\ref{tab:rails}\\
+R2 & Động cơ hai chiều, $\approx\SI{1}{\ampere}$ & Cầu H DRV8220 (U5), định mức \SI{18}{\volt}/\SI{1.76}{\ampere} & Bảng~\ref{tab:runtest}\\
+R3 & Vòng kín PID & Encoder qua J7; PID chạy trên ATmega88PA & Mục~\ref{sec:pid}\\
+R4 & Chiết áp hoặc UART & RV1 vào kênh ADC0; UART qua đầu nối J3 & Bảng~\ref{tab:runtest}\\
+R5 & Giao diện người dùng & Nút RUN, STOP; hai LED trạng thái; màn hình TFT trên J2 & Mục~\ref{sec:huongdan}\\
+R6 & Bảo vệ, ngắt công suất & P-MOSFET Q1 chống ngược cực; chân nSLEEP đưa cầu H vào chế độ ngủ khi dừng & Bảng~\ref{tab:rails}, \ref{tab:runtest}\\
+R7 & Nạp ISP, có điểm đo & Đầu nối J6; bảy test point TP1--TP7 & Mục~\ref{sec:oscillo}\\
+R8 & Nhỏ gọn, dễ gia công & Bo 2 lớp 80\,$\times$\,60\,mm, linh kiện SMD & Bảng~\ref{tab:pcbspec}\\
+\bottomrule
+\end{tabularx}
+\end{table}
